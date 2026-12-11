@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 6: വൈദ്യുതകാന്തിക പ്രേരണം നിത്യജീവിതത്തിൽ | Question Bank</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Malayalam', Arial, sans-serif;
+      background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%);
+      margin: 0; padding: 20px; color: #333; min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden; }
+    header { background: #1a237e; color: white; padding: 28px 40px; text-align: center; }
+    header h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    header p { margin: 0; opacity: 0.9; }
+    .main { display: flex; min-height: 620px; }
+    .sidebar { width: 360px; background: #f8f9fa; border-right: 1px solid #e0e0e0; overflow-y: auto; max-height: 82vh; }
+    .sidebar h2 { padding: 18px 20px; margin: 0; background: #e3f2fd; color: #1a237e; font-size: 1.05rem; }
+    .q-item { padding: 14px 18px; border-bottom: 1px solid #eee; cursor: pointer; transition: 0.2s; }
+    .q-item:hover { background: #e8f5e9; }
+    .q-item.active { background: #c8e6c9; border-left: 4px solid #43a047; }
+    .q-topic { font-size: 0.72rem; color: #555; font-weight: 700; }
+    .q-preview { font-size: 0.88rem; margin-top: 3px; }
+    .content { flex: 1; padding: 28px 36px; overflow-y: auto; max-height: 82vh; }
+    .placeholder { text-align: center; color: #888; padding: 120px 20px; }
+    .question-box { background: #fff8e1; padding: 18px 22px; border-radius: 12px; margin-bottom: 22px; border-left: 5px solid #ffb300; }
+    .step { background: #fafafa; padding: 14px 18px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid #1976d2; display: none; }
+    .step.visible { display: block; animation: fadeIn 0.35s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .step h4 { margin: 0 0 6px; color: #1565c0; }
+    .final-answer { background: #e8f5e9; padding: 18px 22px; border-radius: 12px; margin-top: 18px; border-left: 5px solid #43a047; font-size: 1.05rem; }
+    .btn { background: #1a237e; color: white; border: none; padding: 11px 22px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; margin-top: 12px; }
+    .btn:hover { background: #303f9f; }
+    .badge { background: #e53935; color: white; padding: 2px 7px; border-radius: 10px; font-size: 0.7rem; margin-left: 6px; }
+    footer { text-align: center; padding: 12px; background: #f5f5f5; color: #666; font-size: 0.82rem; }
+    @media (max-width: 768px) { .main { flex-direction: column; } .sidebar { width: 100%; max-height: 280px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chapter 6: വൈദ്യുതകാന്തിക പ്രേരണം നിത്യജീവിതത്തിൽ</h1>
+      <p>SMILE PHYSICS 2026-27 | Interactive Question Bank with Step-by-Step Answers</p>
+    </header>
+    <div class="main">
+      <div class="sidebar">
+        <h2>ചോദ്യങ്ങൾ തിരഞ്ഞെടുക്കുക</h2>
+        <div id="q-list"></div>
+      </div>
+      <div class="content" id="content">
+        <div class="placeholder">
+          <h2>ഇടതുവശത്തുനിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</h2>
+          <p>Step-by-step ഉത്തരം കാണാൻ ക്ലിക്ക് ചെയ്യുക</p>
+        </div>
+      </div>
+    </div>
+    <footer>Based on Kerala SCERT Class 10 Physics - Chapter 6 | For educational purposes only</footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 1,
+        topic: "വൈദ്യുതകാന്തിക പ്രേരണം",
+        preview: "നിർവചനം",
+        question: "1. എന്താണ് വൈദ്യുതകാന്തിക പ്രേരണം?",
+        steps: [
+          { title: "നിർവചനം", text: "ഒരു ചാലകവുമായി ബന്ധപ്പെട്ട കാന്തിക ഫ്ലക്സിൽ മാറ്റം ഉണ്ടാകുന്നതിന്റെ ഫലമായി ചാലകത്തിൽ emf പ്രേരണം ചെയ്യപ്പെടുന്ന പ്രതിഭാസമാണ് വൈദ്യുതകാന്തിക പ്രേരണം (Electromagnetic Induction)." },
+          { title: "ഉപസംഹാരം", text: "ഇങ്ങനെ പ്രേരണം ചെയ്യപ്പെടുന്ന emf നെ പ്രേരിത emf (induced emf) എന്നും പ്രേരിത വൈദ്യുതിയെ induced current എന്നും പറയുന്നു. മൈക്കൽ ഫാരഡെ കണ്ടെത്തി." },
+          { title: "ഉത്തരം", text: "കാന്തിക ഫ്ലക്സിലെ മാറ്റം മൂലം ചാലകത്തിൽ emf പ്രേരണം ചെയ്യപ്പെടുന്ന പ്രതിഭാസം." }
+        ],
+        answer: "കാന്തിക ഫ്ലക്സിലെ മാറ്റം മൂലം ചാലകത്തിൽ emf പ്രേരണം ചെയ്യപ്പെടുന്ന പ്രതിഭാസം."
+      },
+      {
+        id: 2,
+        topic: "വൈദ്യുതകാന്തിക പ്രേരണം",
+        preview: "സ്വാധീനിക്കുന്ന ഘടകങ്ങൾ",
+        question: "2. വൈദ്യുതകാന്തിക പ്രേരണത്തെ സ്വാധീനിക്കുന്ന ഘടകങ്ങൾ ഏതെല്ലാം?",
+        steps: [
+          { title: "ഘടകങ്ങൾ", text: "1. ചാലക ചുറ്റുകളുടെ എണ്ണം വർദ്ധിപ്പിക്കുക<br>2. കാന്തശക്തി വർദ്ധിപ്പിക്കുക<br>3. കാന്തത്തിന്റെയോ ചാലക ചുറ്റുകളുടെയോ ചലനവേഗം വർദ്ധിപ്പിക്കുക" },
+          { title: "വിശദീകരണം", text: "ഈ ഘടകങ്ങൾ കൂടുമ്പോൾ കാന്തിക ഫ്ലക്സിലെ മാറ്റത്തിന്റെ നിരക്ക് കൂടുകയും പ്രേരിത emf യും വൈദ്യുതിയും കൂടുകയും ചെയ്യുന്നു." },
+          { title: "ഉത്തരം", text: "ചുറ്റുകളുടെ എണ്ണം, കാന്തശക്തി, ആപേക്ഷിക ചലനവേഗം." }
+        ],
+        answer: "ചുറ്റുകളുടെ എണ്ണം, കാന്തശക്തി, ആപേക്ഷിക വേഗം."
+      },
+      {
+        id: 3,
+        topic: "AC & DC",
+        preview: "വ്യത്യാസങ്ങൾ",
+        question: "3. AC, DC എന്നിവയെ തമ്മിലുള്ള വ്യത്യാസങ്ങൾ പട്ടികപ്പെടുത്തുക.",
+        steps: [
+          { title: "വ്യത്യാസങ്ങൾ", text: "<strong>DC (Direct Current):</strong><br>• ഒരു ദിശയിൽ മാത്രം പ്രവഹിക്കുന്ന വൈദ്യുതി<br>• ഗ്രാഫ് നേർരേഖ<br><br><strong>AC (Alternating Current):</strong><br>• പ്രത്യേക സമയ ഇടവേളകളിൽ തുടർച്ചയായി ദിശ മാറിക്കൊണ്ടിരിക്കുന്ന വൈദ്യുതി<br>• ഗ്രാഫ് സൈൻ തരംഗം" },
+          { title: "ഉത്തരം", text: "DC: ഒരു ദിശയിൽ മാത്രം | AC: ദിശ മാറിക്കൊണ്ടിരിക്കുന്നു." }
+        ],
+        answer: "DC: unidirectional | AC: direction changes periodically"
+      },
+      {
+        id: 4,
+        topic: "ജനറേറ്റർ",
+        preview: "AC & DC ജനറേറ്ററുകളുടെ വ്യത്യാസം",
+        question: "4. AC ജനറേറ്റർ, DC ജനറേറ്റർ എന്നിവയിൽ നിന്ന് ലഭിക്കുന്ന വൈദ്യുതിയുടെ ഗ്രാഫിക ഉപയോഗിച്ച് വ്യത്യാസം വ്യക്തമാക്കുക. ഭാഗങ്ങളിലെ വ്യത്യാസം എന്ത്?",
+        steps: [
+          { title: "ഗ്രാഫ്", text: "AC ജനറേറ്റർ: സൈൻ തരംഗം (positive and negative)<br>DC ജനറേറ്റർ: pulsating unidirectional<br>ബാറ്ററി: നേർരേഖ (constant)" },
+          { title: "ഭാഗങ്ങളിലെ വ്യത്യാസം", text: "AC ജനറേറ്ററിൽ: സ്ലിപ്പ് റിംഗുകൾ (Slip rings)<br>DC ജനറേറ്ററിൽ: സ്പ്ലിറ്റ് റിംഗുകൾ (Split rings / Commutator)" },
+          { title: "ഉത്തരം", text: "AC: slip rings | DC: split rings. ഗ്രാഫുകൾ വ്യത്യസ്തം." }
+        ],
+        answer: "AC uses slip rings, DC uses split rings."
+      },
+      {
+        id: 5,
+        topic: "പവർ സ്റ്റേഷനുകൾ",
+        preview: "മൂന്ന് തരം പവർ സ്റ്റേഷനുകൾ",
+        question: "1. മൂന്ന് തരം പവർ സ്റ്റേഷനുകൾ ഏതൊക്കെ? ഓരോന്നിലെയും ഊർജ്ജ മാറ്റം എഴുതുക.",
+        steps: [
+          { title: "മൂന്ന് തരം", text: "1. <strong>താപവൈദ്യുത പവർ സ്റ്റേഷൻ</strong>: താപോർജ്ജം → വൈദ്യുതോർജ്ജം (CNG, കൽക്കരി മുതലായവ ഉപയോഗിച്ച്)<br>2. <strong>ന്യൂക്ലിയർ പവർ സ്റ്റേഷൻ</strong>: ന്യൂക്ലിയർ ഊർജ്ജം → വൈദ്യുതോർജ്ജം<br>3. <strong>ജലവൈദ്യുത പവർ സ്റ്റേഷൻ</strong>: യാന്ത്രികോർജ്ജം → വൈദ്യുതോർജ്ജം" },
+          { title: "ഉദാഹരണങ്ങൾ", text: "ന്യൂക്ലിയർ: കൂടംകുളം, കൽപാക്കം<br>ജലവൈദ്യുത: ഇടുക്കി, പള്ളിവാസൽ" },
+          { title: "ഉത്തരം", text: "താപം, ന്യൂക്ലിയർ, ജലവൈദ്യുത പവർ സ്റ്റേഷനുകൾ." }
+        ],
+        answer: "Thermal, Nuclear, Hydroelectric power stations."
+      },
+      {
+        id: 6,
+        topic: "പവർ വിതരണം",
+        preview: "വിതരണത്തിലെ പ്രശ്നങ്ങളും പരിഹാരങ്ങളും",
+        question: "2. പവർ വിതരണം ചെയ്യുമ്പോൾ അഭിമുഖീകരിക്കുന്ന പ്രശ്നങ്ങൾ ഏതൊക്കെ? അതിന് പരിഹാര മാർഗങ്ങൾ നിർദേശിക്കുക.",
+        steps: [
+          { title: "പ്രശ്നം", text: "പവർ സ്റ്റേഷനുകളിൽ നിന്ന് ദൂരെയുള്ള സ്ഥലങ്ങളിലേക്ക് വൈദ്യുതി വിതരണം ചെയ്യുമ്പോൾ ചാലക കമ്പികളിൽ താപരൂപത്തിൽ ഊർജ്ജം നഷ്ടപ്പെടുന്നു (I²R loss)." },
+          { title: "പരിഹാരങ്ങൾ", text: "1. റെസിസ്റ്റിവിറ്റി കുറഞ്ഞതും അനുയോജ്യമായ വലുപ്പമുള്ള കമ്പികൾ ഉപയോഗിക്കുക.<br>2. പവർ സ്റ്റേഷനുകളിൽ വോൾട്ടേജ് വർദ്ധിപ്പിച്ച് കറന്റ് കുറയ്ക്കുക (Step-up transformer ഉപയോഗിച്ച്)." },
+          { title: "ഉത്തരം", text: "താപ നഷ്ടം. പരിഹാരം: ഉയർന്ന വോൾട്ടേജിൽ വിതരണം + കുറഞ്ഞ റെസിസ്റ്റിവിറ്റി കമ്പികൾ." }
+        ],
+        answer: "Heat loss (I²R). Remedy: high voltage transmission + low resistance wires."
+      },
+      {
+        id: 7,
+        topic: "മ്യൂച്വൽ ഇൻഡക്ഷൻ",
+        preview: "നിർവചനം",
+        question: "എന്താണ് മ്യൂച്വൽ ഇൻഡക്ഷൻ?",
+        steps: [
+          { title: "നിർവചനം", text: "സമീപസ്ഥമായി സ്ഥിതി ചെയ്യുന്ന രണ്ട് കോയിലുകളിൽ ഒന്നിലെ വൈദ്യുത പ്രവാഹത്തിന്റെ മൂല്യത്തിലോ ദിശയിലോ മാറ്റമുണ്ടാകുമ്പോൾ അതിനു ചുറ്റുമുള്ള കാന്തിക മണ്ഡലത്തിൽ മാറ്റമുണ്ടാകുന്നു. ഇതിന്റെ ഫലമായി അടുത്തുള്ള കോയിലിൽ emf പ്രേരണം ചെയ്യപ്പെടുന്ന പ്രതിഭാസമാണ് മ്യൂച്വൽ ഇൻഡക്ഷൻ." },
+          { title: "ഉത്തരം", text: "ഒരു കോയിലിലെ വൈദ്യുത പ്രവാഹ മാറ്റം മറ്റൊരു കോയിലിൽ emf പ്രേരണം ചെയ്യുന്ന പ്രതിഭാസം." }
+        ],
+        answer: "Mutual induction: change in current in one coil induces emf in nearby coil."
+      },
+      {
+        id: 8,
+        topic: "ട്രാൻസ്ഫോർമർ",
+        preview: "തരങ്ങളും പ്രവർത്തനവും",
+        question: "1. എന്താണ് ട്രാൻസ്ഫോർമർ? സ്റ്റെപ്പ് അപ്പ്, സ്റ്റെപ്പ് ഡൗൺ ട്രാൻസ്ഫോർമറുകൾ തമ്മിലുള്ള വ്യത്യാസങ്ങൾ എഴുതുക.",
+        steps: [
+          { title: "ട്രാൻസ്ഫോർമർ", text: "മ്യൂച്വൽ ഇൻഡക്ഷൻ തത്വത്തിന്റെ അടിസ്ഥാനത്തിൽ പ്രവർത്തിക്കുന്ന ഉപകരണമാണ് ട്രാൻസ്ഫോർമർ. AC വോൾട്ടേജ് കൂട്ടാനോ കുറയ്ക്കാനോ ഉപയോഗിക്കുന്നു." },
+          { title: "വ്യത്യാസങ്ങൾ", text: "<strong>Step-up:</strong> Ns > Np, Vs > Vp, Is < Ip. വോൾട്ടേജ് കൂട്ടുന്നു.<br><strong>Step-down:</strong> Ns < Np, Vs < Vp, Is > Ip. വോൾട്ടേജ് കുറയ്ക്കുന്നു." },
+          { title: "ഉത്തരം", text: "Mutual induction based. Step-up increases voltage, Step-down decreases voltage." }
+        ],
+        answer: "Device based on mutual induction to change AC voltage."
+      },
+      {
+        id: 9,
+        topic: "ട്രാൻസ്ഫോർമർ",
+        preview: "സമവാക്യം",
+        question: "ട്രാൻസ്ഫോർമർ സമവാക്യം എഴുതുക.",
+        steps: [
+          { title: "സമവാക്യം", text: "\\[ \\frac{V_S}{V_P} = \\frac{N_S}{N_P} = \\frac{I_P}{I_S} \\]" },
+          { title: "വിശദീകരണം", text: "Ideal transformer-ൽ പ്രാഥമിക, ദ്വിതീയ കോയിലുകളിലെ പവർ തുല്യമാണ് (Pp = Ps)." },
+          { title: "ഉത്തരം", text: "Vs/Vp = Ns/Np = Ip/Is" }
+        ],
+        answer: "Vs/Vp = Ns/Np = Ip/Is"
+      },
+      {
+        id: 10,
+        topic: "ട്രാൻസ്ഫോർമർ - കണക്ക്",
+        preview: "240 V to 8 V, Np = 4800",
+        question: "4. 240 V AC യിൽ പ്രവർത്തിക്കുന്ന ഒരു ട്രാൻസ്ഫോർമർ സർക്കിട്ടിലെ ഒരു ഇലക്ട്രിക് ബെല്ലിലേക്ക് 8 V വോൾട്ടേജ് നൽകുന്നു. പ്രാഥമിക കോയിലിലെ ചുറ്റുകളുടെ എണ്ണം 4800 ആണ്. ദ്വിതീയ കോയിലിലെ ചുറ്റുകളുടെ എണ്ണം കണക്കാക്കുക.",
+        steps: [
+          { title: "നൽകിയിരിക്കുന്നത്", text: "Vp = 240 V<br>Vs = 8 V<br>Np = 4800" },
+          { title: "സമവാക്യം", text: "Vs / Vp = Ns / Np<br>Ns = (Vs / Vp) × Np" },
+          { title: "കണക്ക്", text: "Ns = (8 / 240) × 4800 = (1/30) × 4800 = 160" },
+          { title: "ഉത്തരം", text: "160" }
+        ],
+        answer: "160 turns"
+      },
+      {
+        id: 11,
+        topic: "ഗൃഹ വൈദ്യുതീകരണം",
+        preview: "സുരക്ഷാ സംവിധാനങ്ങൾ",
+        question: "ഗൃഹ വൈദ്യുത വിതരണത്തിൽ സുരക്ഷ ഉറപ്പുവരുത്തുന്ന മാർഗങ്ങൾ ഏതെല്ലാം?",
+        steps: [
+          { title: "സുരക്ഷാ സംവിധാനങ്ങൾ", text: "1. <strong>Safety Fuse</strong>: അമിത വൈദ്യുത പ്രവാഹം മൂലം ഉരുകി സർക്കിട്ട് വിച്ഛേദിക്കുന്നു.<br>2. <strong>MCB</strong>: Overloading, short circuit മൂലം ഓട്ടോമാറ്റിക്കായി ട്രിപ്പ് ആകുന്നു.<br>3. <strong>ELCB</strong>: Earth leakage മൂലം സർക്കിട്ട് വിച്ഛേദിക്കുന്നു.<br>4. <strong>Three pin plug & Earthing</strong>: ലോഹ ആവരണം ഭൂമിയുമായി ബന്ധിപ്പിക്കുന്നു." },
+          { title: "ഉത്തരം", text: "Fuse, MCB, ELCB, Earthing." }
+        ],
+        answer: "Safety fuse, MCB, ELCB, Three-pin plug with earthing."
+      },
+      {
+        id: 12,
+        topic: "പവർ ഗ്രിഡ്",
+        preview: "വോൾട്ടേജ് ലെവലുകൾ",
+        question: "പവർ സ്റ്റേഷനുകളിൽ ഉത്പാദിപ്പിക്കുന്ന വൈദ്യുതി എങ്ങനെ വിതരണം ചെയ്യുന്നു?",
+        steps: [
+          { title: "വിതരണ ക്രമം", text: "പവർ സ്റ്റേഷനുകളിൽ ~11 kV യിൽ ഉത്പാദിപ്പിക്കുന്നു.<br>Step-up transformer ഉപയോഗിച്ച് 220 kV യിലേക്ക് ഉയർത്തുന്നു.<br>ദൂരദൂരം വിതരണം ചെയ്ത ശേഷം Step-down transformers ഉപയോഗിച്ച് ക്രമേണ 230 V ആക്കി വീടുകളിലേക്ക് വിതരണം ചെയ്യുന്നു." },
+          { title: "കാരണം", text: "ഉയർന്ന വോൾട്ടേജിൽ കറന്റ് കുറയ്ക്കുന്നതിനാലാണ് താപ നഷ്ടം കുറയുന്നത്." },
+          { title: "ഉത്തരം", text: "11 kV → 220 kV (step-up) → ക്രമേണ 230 V (step-down)." }
+        ],
+        answer: "Generated at 11 kV, stepped up to 220 kV for transmission, then stepped down to 230 V for homes."
+      }
+    ];
+
+    const qList = document.getElementById('q-list');
+    const content = document.getElementById('content');
+
+    questions.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'q-item';
+      div.innerHTML = `<div class="q-topic">${q.topic}</div><div class="q-preview">${q.preview}</div>`;
+      div.onclick = () => showQuestion(q, div);
+      qList.appendChild(div);
+    });
+
+    let currentStep = 0, currentQ = null;
+
+    function showQuestion(q, element) {
+      document.querySelectorAll('.q-item').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+      currentQ = q; currentStep = 0;
+
+      content.innerHTML = `
+        <div class="question-box">
+          <div class="q-topic">${q.topic} <span class="badge">Q${q.id}</span></div>
+          <h2 style="margin:10px 0; font-size:1.12rem; line-height:1.5;">${q.question}</h2>
+        </div>
+        <div class="steps" id="steps-container"></div>
+        <button class="btn" id="next-btn" onclick="revealNext()">അടുത്ത സ്റ്റെപ്പ് കാണുക</button>
+        <div id="final-answer" style="display:none;" class="final-answer"></div>
+      `;
+      revealNext();
+    }
+
+    function revealNext() {
+      if (!currentQ) return;
+      const container = document.getElementById('steps-container');
+      const btn = document.getElementById('next-btn');
+      const finalDiv = document.getElementById('final-answer');
+
+      if (currentStep < currentQ.steps.length) {
+        const step = currentQ.steps[currentStep];
+        const stepEl = document.createElement('div');
+        stepEl.className = 'step visible';
+        stepEl.innerHTML = `<h4>Step ${currentStep + 1}: ${step.title}</h4><p>${step.text}</p>`;
+        container.appendChild(stepEl);
+        currentStep++;
+        if (currentStep >= currentQ.steps.length) btn.textContent = 'അന്തിമ ഉത്തരം കാണുക';
+      } else {
+        finalDiv.innerHTML = `<strong>അന്തിമ ഉത്തരം:</strong><br>${currentQ.answer}`;
+        finalDiv.style.display = 'block';
+        btn.style.display = 'none';
+      }
+    }
+    window.revealNext = revealNext;
+  </script>
+</body>
+</html>

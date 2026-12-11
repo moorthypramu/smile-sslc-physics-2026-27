@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5: വൈദ്യുതോർജ്ജം - ഉപയോഗവും സംരക്ഷണവും | Question Bank</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Malayalam', Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      margin: 0; padding: 20px; color: #333; min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px; margin: 0 auto; background: white;
+      border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden;
+    }
+    header {
+      background: #1565c0; color: white; padding: 28px 40px; text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.7rem; }
+    header p { margin: 0; opacity: 0.9; }
+    .main { display: flex; min-height: 620px; }
+    .sidebar {
+      width: 360px; background: #f8f9fa; border-right: 1px solid #e0e0e0;
+      overflow-y: auto; max-height: 82vh;
+    }
+    .sidebar h2 { padding: 18px 20px; margin: 0; background: #e3f2fd; color: #1565c0; font-size: 1.05rem; }
+    .q-item { padding: 14px 18px; border-bottom: 1px solid #eee; cursor: pointer; transition: 0.2s; }
+    .q-item:hover { background: #e8f5e9; }
+    .q-item.active { background: #c8e6c9; border-left: 4px solid #43a047; }
+    .q-topic { font-size: 0.72rem; color: #555; font-weight: 700; }
+    .q-preview { font-size: 0.88rem; margin-top: 3px; }
+    .content { flex: 1; padding: 28px 36px; overflow-y: auto; max-height: 82vh; }
+    .placeholder { text-align: center; color: #888; padding: 120px 20px; }
+    .question-box {
+      background: #fff3e0; padding: 18px 22px; border-radius: 12px; margin-bottom: 22px;
+      border-left: 5px solid #ff9800;
+    }
+    .step {
+      background: #fafafa; padding: 14px 18px; margin-bottom: 10px; border-radius: 8px;
+      border-left: 4px solid #1976d2; display: none;
+    }
+    .step.visible { display: block; animation: fadeIn 0.35s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .step h4 { margin: 0 0 6px; color: #1565c0; }
+    .final-answer {
+      background: #e8f5e9; padding: 18px 22px; border-radius: 12px; margin-top: 18px;
+      border-left: 5px solid #43a047; font-size: 1.05rem;
+    }
+    .btn {
+      background: #1565c0; color: white; border: none; padding: 11px 22px;
+      border-radius: 8px; cursor: pointer; font-size: 0.95rem; margin-top: 12px;
+    }
+    .btn:hover { background: #0d47a1; }
+    .badge { background: #e53935; color: white; padding: 2px 7px; border-radius: 10px; font-size: 0.7rem; margin-left: 6px; }
+    footer { text-align: center; padding: 12px; background: #f5f5f5; color: #666; font-size: 0.82rem; }
+    @media (max-width: 768px) { .main { flex-direction: column; } .sidebar { width: 100%; max-height: 280px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chapter 5: വൈദ്യുതോർജ്ജം : ഉപയോഗവും സംരക്ഷണവും</h1>
+      <p>SMILE PHYSICS 2026-27 | Interactive Question Bank with Step-by-Step Answers</p>
+    </header>
+    <div class="main">
+      <div class="sidebar">
+        <h2>ചോദ്യങ്ങൾ തിരഞ്ഞെടുക്കുക</h2>
+        <div id="q-list"></div>
+      </div>
+      <div class="content" id="content">
+        <div class="placeholder">
+          <h2>ഇടതുവശത്തുനിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</h2>
+          <p>Step-by-step ഉത്തരം കാണാൻ ക്ലിക്ക് ചെയ്യുക</p>
+        </div>
+      </div>
+    </div>
+    <footer>Based on Kerala SCERT Class 10 Physics - Chapter 5 | For educational purposes only</footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 1,
+        topic: "ജൂൾ താപനം",
+        preview: "വൈദ്യുത പ്രവാഹത്തിന്റെ താപഫലം ഉപയോഗിക്കുന്ന ഉപകരണങ്ങൾ",
+        question: "1) ചില വൈദ്യുത ഉപകരണങ്ങൾ താഴെ കൊടുത്തിരിക്കുന്നു.<br>a) മിക്സി &nbsp; b) ഇലക്ട്രിക് കെറ്റിൽ &nbsp; c) ഇലക്ട്രിക് അയൺ &nbsp; d) ഇലക്ട്രിക് ബൾബ്<br>ഇവയിൽ വൈദ്യുത പ്രവാഹത്തിന്റെ താപഫലം ഉപയോഗിക്കുന്ന ഉപകരണങ്ങൾ ഏതെല്ലാമാണ്?<br>i. c,d &nbsp; ii. b,c &nbsp; iii. b,c,d &nbsp; iv. ഇതൊന്നുമല്ല",
+        steps: [
+          { title: "താപഫലം ഉപയോഗിക്കുന്നവ", text: "ജൂൾ താപനം / ഓമിക് താപനം ഉപയോഗിക്കുന്ന ഉപകരണങ്ങൾ: ഇലക്ട്രിക് കെറ്റിൽ, ഇലക്ട്രിക് അയൺ, ഇലക്ട്രിക് ഹീറ്റർ, സോൾഡറിംഗ് അയൺ തുടങ്ങിയവ." },
+          { title: "വിശകലനം", text: "b) ഇലക്ട്രിക് കെറ്റിൽ → താപം<br>c) ഇലക്ട്രിക് അയൺ → താപം<br>d) ഇലക്ട്രിക് ബൾബ് → താപം (ഫിലമെന്റ് ചൂടാകുന്നു)<br>a) മിക്സി → പ്രധാനമായും മോട്ടോർ (യാന്ത്രികോർജ്ജം)" },
+          { title: "ഉത്തരം", text: "iii. b, c, d" }
+        ],
+        answer: "iii. b, c, d"
+      },
+      {
+        id: 2,
+        topic: "ജൂൾ നിയമം",
+        preview: "H = I²Rt",
+        question: "2) ജൂൾ നിയമത്തിന്റെ അടിസ്ഥാനത്തിൽ കറന്റ് പകുതിയായി കുറഞ്ഞാൽ ചാലകത്തിൽ ഉത്പാദിപ്പിക്കുന്ന താപം<br>a) പകുതിയാകുന്നു &nbsp; b) ഇരട്ടിയാകുന്നു &nbsp; c) നാലിലൊന്നാകുന്നു &nbsp; d) മാറ്റമില്ല",
+        steps: [
+          { title: "ജൂൾ നിയമം", text: "H = I²Rt<br>താപം കറന്റിന്റെ വർഗത്തിന് ആനുപാതികമാണ് (I²)." },
+          { title: "കണക്ക്", text: "I പകുതിയായാൽ (I/2):<br>H' = (I/2)² Rt = (I²/4) Rt = H/4" },
+          { title: "ഉത്തരം", text: "c) നാലിലൊന്നാകുന്നു" }
+        ],
+        answer: "c) നാലിലൊന്നാകുന്നു"
+      },
+      {
+        id: 3,
+        topic: "ജൂൾ നിയമം",
+        preview: "കറന്റ് ഇരട്ടിയായാൽ താപം",
+        question: "3) പ്രസ്താവന (A) - ചാലകത്തിലൂടെയുള്ള വൈദ്യുത പ്രവാഹം ഇരട്ടിയാക്കിയാൽ ഉത്പാദിപ്പിക്കുന്ന താപത്തിന്റെ അളവ് നാല് ഇരട്ടിയാകുന്നു.<br>കാരണം (R) - വൈദ്യുത പ്രവാഹമുള്ള ഒരു ചാലകത്തിൽ ഉത്പാദിപ്പിക്കുന്ന താപത്തിന്റെ അളവ് ചാലകത്തിലൂടെയുള്ള കറന്റിന്റെ വർഗത്തിന് നേരിട്ട് അനുപാതത്തിലാണ്.<br>ശരിയായത് ഏത്?",
+        steps: [
+          { title: "പ്രസ്താവന A", text: "H = I²Rt. I ഇരട്ടിയായാൽ H' = (2I)² Rt = 4 I² Rt = 4H. അതായത് നാല് ഇരട്ടി. A ശരി." },
+          { title: "കാരണം R", text: "താപം കറന്റിന്റെ വർഗത്തിന് (I²) ആനുപാതികമാണ്. R ശരിയാണ്." },
+          { title: "ബന്ധം", text: "R ആണ് A യുടെ ശരിയായ വിശദീകരണം." },
+          { title: "ഉത്തരം", text: "b) A, R എന്നിവ ശരിയാണ്, A യുടെ ശരിയായ വിശദീകരണമാണ് R." }
+        ],
+        answer: "b"
+      },
+      {
+        id: 4,
+        topic: "ഹീറ്റിംഗ് എലമെന്റ്",
+        preview: "നിക്രോം ഉപയോഗിക്കുന്ന കാരണം",
+        question: "4) ഹീറ്റിംഗ് എലമെന്റായി ഉപയോഗിക്കുന്ന ലോഹമിശ്രമാണ് നിക്രോം. നിക്രോമിന്റെ ഏതെല്ലാം സവിശേഷതകൾ ഹീറ്റിംഗ് എലമെന്റായി ഉപയോഗിക്കുന്നതിന് സഹായിക്കുന്നു?",
+        steps: [
+          { title: "നിക്രോമിന്റെ സവിശേഷതകൾ", text: "1. ഉയർന്ന പ്രതിരോധം (High resistivity)<br>2. ചുവപ്പു ചൂടായ അവസ്ഥയിൽ ദീർഘനേരം താപം നഷ്ടപ്പെടാതെ നിൽക്കാനുള്ള കഴിവ്<br>3. ഉയർന്ന ദ്രവണാങ്കം (High melting point)<br>4. ഉയർന്ന യാന്ത്രിക ശക്തി" },
+          { title: "ഉത്തരം", text: "ഉയർന്ന പ്രതിരോധം, ഉയർന്ന ദ്രവണാങ്കം, ചൂടായ അവസ്ഥയിൽ ദീർഘനേരം നിൽക്കാനുള്ള കഴിവ്." }
+        ],
+        answer: "ഉയർന്ന പ്രതിരോധം, ഉയർന്ന ദ്രവണാങ്കം, ദീർഘനേരം താപം നഷ്ടപ്പെടാതിരിക്കൽ"
+      },
+      {
+        id: 5,
+        topic: "ജൂൾ നിയമം - കണക്ക്",
+        preview: "230 V, 920 Ω, 5 മിനിറ്റ്",
+        question: "5) 230 V ൽ പ്രവർത്തിക്കുന്ന ഒരു ബൾബിന്റെ പ്രതിരോധം 920 Ω ആണ്. 5 മിനിറ്റിൽ ഉത്പാദിപ്പിക്കുന്ന താപത്തിന്റെ അളവ് എത്രയാണ്?",
+        steps: [
+          { title: "നൽകിയിരിക്കുന്നത്", text: "V = 230 V<br>R = 920 Ω<br>t = 5 മിനിറ്റ് = 5 × 60 = 300 s" },
+          { title: "സൂത്രവാക്യം", text: "H = V²t / R" },
+          { title: "കണക്ക്", text: "H = (230)² × 300 / 920<br>= 52900 × 300 / 920<br>= 15,870,000 / 920<br>= 17,250 J" },
+          { title: "ഉത്തരം", text: "17,250 J" }
+        ],
+        answer: "17,250 J"
+      },
+      {
+        id: 6,
+        topic: "വൈദ്യുത പവർ",
+        preview: "പവറിന്റെ സൂത്രവാക്യങ്ങൾ",
+        question: "1) വൈദ്യുത പവറുമായി ബന്ധപ്പെട്ട താഴെക്കൊടുത്തിരിക്കുന്നവയിൽ ശരിയായത് ഏതാണ്?<br>i) P = IR &nbsp; ii) P = VI &nbsp; iii) P = H/t &nbsp; iv) P = VIt<br>a) i, ii &nbsp; b) ii, iii &nbsp; c) i, ii, iii &nbsp; d) എല്ലാം",
+        steps: [
+          { title: "ശരിയായ സൂത്രവാക്യങ്ങൾ", text: "P = VI<br>P = I²R<br>P = V²/R<br>P = H/t (കാരണം H = Pt)" },
+          { title: "തെറ്റായവ", text: "P = IR തെറ്റാണ് (V = IR ആണ് ഓം നിയമം)<br>P = VIt തെറ്റാണ്" },
+          { title: "ഉത്തരം", text: "b) ii, iii ശരിയാണ്" }
+        ],
+        answer: "b) ii, iii"
+      },
+      {
+        id: 7,
+        topic: "വൈദ്യുതോർജ്ജം",
+        preview: "വാണിജ്യ യൂണിറ്റ്",
+        question: "1) വൈദ്യുതോർജ്ജത്തിന്റെ വാണിജ്യ യൂണിറ്റ് താഴെക്കൊടുത്തിരിക്കുന്നവയിൽ ഏതാണ്?",
+        steps: [
+          { title: "വാണിജ്യ യൂണിറ്റ്", text: "വൈദ്യുതോർജ്ജത്തിന്റെ വാണിജ്യ യൂണിറ്റ് കിലോവാട്ട് അവർ (kWh) ആണ്. ഇതിനെ 1 യൂണിറ്റ് എന്നും പറയുന്നു." },
+          { title: "ബന്ധം", text: "1 kWh = 1000 W × 3600 s = 3,600,000 J = 3.6 × 10⁶ J" },
+          { title: "ഉത്തരം", text: "കിലോവാട്ട് അവർ (kWh) / യൂണിറ്റ്" }
+        ],
+        answer: "kWh (കിലോവാട്ട് അവർ)"
+      },
+      {
+        id: 8,
+        topic: "ഊർജ്ജ ഉപഭോഗം",
+        preview: "വീട്ടിലെ യൂണിറ്റ് കണക്കാക്കൽ",
+        question: "2) ഒരു വീട്ടിൽ 15 W ഗ്രൂപ്പ് 5 LED ബൾബുകൾ 4 മണിക്കൂർ വീതവും 50 W ഗ്രൂപ്പ് 3 മണിക്കൂറും 60 W ഗ്രൂപ്പ് 3 ഫാനുകൾ 5 മണിക്കൂർ വീതവും പ്രവർത്തിക്കുന്നുണ്ടെങ്കിൽ ഒരാഴ്ച എത്ര യൂണിറ്റ് വൈദ്യുതി ഉപയോഗിക്കും?",
+        steps: [
+          { title: "ഓരോ ഉപകരണത്തിന്റെയും ഊർജ്ജം", text: "LED: 5 × 15 W × 4 h = 300 Wh<br>50 W ഉപകരണം: 50 × 3 = 150 Wh<br>ഫാനുകൾ: 3 × 60 × 5 = 900 Wh<br>ഒരു ദിവസം: 300 + 150 + 900 = 1350 Wh = 1.35 kWh" },
+          { title: "ഒരാഴ്ച", text: "1.35 × 7 = 9.45 യൂണിറ്റ്" },
+          { title: "ഉത്തരം", text: "9.45 യൂണിറ്റ്" }
+        ],
+        answer: "9.45 യൂണിറ്റ്"
+      },
+      {
+        id: 9,
+        topic: "പവർ കണക്ക്",
+        preview: "100 W, 230 V ഉപകരണം 115 V ൽ",
+        question: "3) 100 W, 230 V എന്ന് ലേബൽ ചെയ്ത ഒരു വൈദ്യുത ഉപകരണം 115 V ൽ പ്രവർത്തിക്കുമ്പോൾ അതിന്റെ പവർ എത്രയായിരിക്കും?",
+        steps: [
+          { title: "പ്രതിരോധം കണ്ടെത്തൽ", text: "P = V²/R ⇒ R = V²/P = (230)² / 100 = 52900 / 100 = 529 Ω" },
+          { title: "പുതിയ പവർ", text: "പുതിയ V = 115 V<br>P' = V'² / R = (115)² / 529 = 13225 / 529 = 25 W" },
+          { title: "ഉത്തരം", text: "25 W" }
+        ],
+        answer: "25 W"
+      },
+      {
+        id: 10,
+        topic: "ഊർജ്ജ സംരക്ഷണം",
+        preview: "ഊർജ്ജ പ്രതിസന്ധി",
+        question: "4) a) ഊർജ്ജ പ്രതിസന്ധി എന്നാൽ എന്ത്?<br>b) ഊർജ്ജ പ്രതിസന്ധി കുറയ്ക്കുന്നതിന് ദൈനംദിന ജീവിതത്തിൽ നമുക്ക് ചെയ്യാവുന്ന കാര്യങ്ങൾ എന്തെല്ലാം?",
+        steps: [
+          { title: "a) ഊർജ്ജ പ്രതിസന്ധി", text: "ഊർജ്ജത്തിന്റെ ആവശ്യകതയിലുള്ള വർദ്ധനവും ലഭ്യതയിലുള്ള കുറവുമാണ് ഊർജ്ജ പ്രതിസന്ധി." },
+          { title: "b) പരിഹാരങ്ങൾ", text: "1. LED ബൾബുകൾ ഉപയോഗിക്കുക<br>2. സോളാർ പാനലുകൾ സ്ഥാപിക്കുക<br>3. അനാവശ്യ ലൈറ്റുകൾ ഓഫ് ചെയ്യുക<br>4. ഊർജ്ജ കാര്യക്ഷമമായ ഉപകരണങ്ങൾ ഉപയോഗിക്കുക<br>5. പൊതു ഗതാഗതം ഉപയോഗിക്കുക" },
+          { title: "ഉത്തരം", text: "ആവശ്യകത കൂടുകയും ലഭ്യത കുറയുകയും ചെയ്യുന്ന അവസ്ഥ. സോളാർ, LED, ഊർജ്ജ സംരക്ഷണം." }
+        ],
+        answer: "ആവശ്യകത വർദ്ധിക്കുകയും ലഭ്യത കുറയുകയും ചെയ്യുന്ന അവസ്ഥ."
+      },
+      {
+        id: 11,
+        topic: "കാർബൺ പാദമുദ്ര",
+        preview: "കുറയ്ക്കാനുള്ള മാർഗങ്ങൾ",
+        question: "5) കാർബൺ പാദമുദ്ര കുറയ്ക്കാൻ എന്ന വിഷയത്തിൽ അവതരിപ്പിക്കാനുള്ള നമ്മുടെ ബോധവൽക്കരണ കാലതാമസം എന്ത് കൊടുക്കാം?",
+        steps: [
+          { title: "കാർബൺ പാദമുദ്ര", text: "ഒരു വ്യക്തി/സ്ഥാപനം/രാജ്യം ഉത്പാദിപ്പിക്കുന്ന ഹരിതഗൃഹ വാതകങ്ങളുടെ അളവിനെ കാർബൺ ഡൈഓക്സൈഡിന്റെ അളവായി മാറ്റി സൂചിപ്പിക്കുന്നതാണ് കാർബൺ പാദമുദ്ര." },
+          { title: "കുറയ്ക്കാനുള്ള മാർഗങ്ങൾ", text: "1. ഗാർഹിക ഊർജ്ജോപഭോഗം കുറയ്ക്കുക<br>2. ഭക്ഷണം പാഴാക്കാതിരിക്കുക<br>3. മാലിന്യം കുറയ്ക്കുക<br>4. വെള്ളം സംരക്ഷിക്കുക<br>5. പൊതുഗതാഗതം ഉപയോഗിക്കുക<br>6. സോളാർ ഊർജ്ജം ഉപയോഗിക്കുക" }
+        ],
+        answer: "ഊർജ്ജ സംരക്ഷണം, മാലിന്യം കുറയ്ക്കൽ, പൊതുഗതാഗതം, സോളാർ ഊർജ്ജം."
+      },
+      {
+        id: 12,
+        topic: "താപം കണക്ക്",
+        preview: "220 V, 55 Ω, 5 മിനിറ്റ്",
+        question: "4) 220 V ൽ പ്രവർത്തിക്കുന്ന ഒരു നിക്രോം കോയിലിന് 55 Ω പ്രതിരോധമുണ്ട്.<br>a) നിക്രോം കോയിൽ 5 മിനിറ്റിൽ ഉത്പാദിപ്പിക്കുന്ന താപം എത്രയായിരിക്കും?<br>b) ഈ ഉപകരണത്തിന്റെ പവർ കണക്കാക്കുക.",
+        steps: [
+          { title: "a) താപം", text: "H = V²t / R<br>t = 5 × 60 = 300 s<br>H = (220)² × 300 / 55 = 48400 × 300 / 55<br>= 14,520,000 / 55 = 264,000 J" },
+          { title: "b) പവർ", text: "P = V² / R = (220)² / 55 = 48400 / 55 = 880 W" },
+          { title: "ഉത്തരം", text: "a) 264,000 J &nbsp; b) 880 W" }
+        ],
+        answer: "a) 264000 J &nbsp; b) 880 W"
+      },
+      {
+        id: 13,
+        topic: "താപം കണക്ക്",
+        preview: "115 Ω, 2 A, 10 മിനിറ്റ്",
+        question: "5) 115 Ω പ്രതിരോധമുള്ള ഒരു ഇലക്ട്രിക് ഹീറ്ററിലൂടെ 2 A വൈദ്യുതി 10 മിനിറ്റ് പ്രവഹിച്ചാൽ ഉണ്ടാകുന്ന താപത്തിന്റെ അളവ് കണക്കാക്കുക.",
+        steps: [
+          { title: "സൂത്രവാക്യം", text: "H = I²Rt" },
+          { title: "മൂല്യങ്ങൾ", text: "I = 2 A<br>R = 115 Ω<br>t = 10 × 60 = 600 s" },
+          { title: "കണക്ക്", text: "H = (2)² × 115 × 600 = 4 × 115 × 600 = 460 × 600 = 276,000 J" },
+          { title: "ഉത്തരം", text: "276,000 J" }
+        ],
+        answer: "276000 J"
+      },
+      {
+        id: 14,
+        topic: "പവർ കണക്ക്",
+        preview: "100 W, 220 V ഉപകരണം 440 V ൽ",
+        question: "6) 100 W, 220 V എന്നറിയപ്പെടുന്ന ഒരു വൈദ്യുത ഉപകരണം 440 V ൽ പ്രവർത്തിക്കുമ്പോൾ ഉള്ള പവർ എത്ര?",
+        steps: [
+          { title: "പ്രതിരോധം", text: "R = V² / P = (220)² / 100 = 48400 / 100 = 484 Ω" },
+          { title: "പുതിയ പവർ", text: "P' = (440)² / 484 = 193600 / 484 = 400 W" },
+          { title: "ഉത്തരം", text: "400 W" }
+        ],
+        answer: "400 W"
+      }
+    ];
+
+    const qList = document.getElementById('q-list');
+    const content = document.getElementById('content');
+
+    questions.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'q-item';
+      div.innerHTML = `<div class="q-topic">${q.topic}</div><div class="q-preview">${q.preview}</div>`;
+      div.onclick = () => showQuestion(q, div);
+      qList.appendChild(div);
+    });
+
+    let currentStep = 0, currentQ = null;
+
+    function showQuestion(q, element) {
+      document.querySelectorAll('.q-item').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+      currentQ = q; currentStep = 0;
+
+      content.innerHTML = `
+        <div class="question-box">
+          <div class="q-topic">${q.topic} <span class="badge">Q${q.id}</span></div>
+          <h2 style="margin:10px 0; font-size:1.12rem; line-height:1.5;">${q.question}</h2>
+        </div>
+        <div class="steps" id="steps-container"></div>
+        <button class="btn" id="next-btn" onclick="revealNext()">അടുത്ത സ്റ്റെപ്പ് കാണുക</button>
+        <div id="final-answer" style="display:none;" class="final-answer"></div>
+      `;
+      revealNext();
+    }
+
+    function revealNext() {
+      if (!currentQ) return;
+      const container = document.getElementById('steps-container');
+      const btn = document.getElementById('next-btn');
+      const finalDiv = document.getElementById('final-answer');
+
+      if (currentStep < currentQ.steps.length) {
+        const step = currentQ.steps[currentStep];
+        const stepEl = document.createElement('div');
+        stepEl.className = 'step visible';
+        stepEl.innerHTML = `<h4>Step ${currentStep + 1}: ${step.title}</h4><p>${step.text}</p>`;
+        container.appendChild(stepEl);
+        currentStep++;
+        if (currentStep >= currentQ.steps.length) btn.textContent = 'അന്തിമ ഉത്തരം കാണുക';
+      } else {
+        finalDiv.innerHTML = `<strong>അന്തിമ ഉത്തരം:</strong><br>${currentQ.answer}`;
+        finalDiv.style.display = 'block';
+        btn.style.display = 'none';
+      }
+    }
+    window.revealNext = revealNext;
+  </script>
+</body>
+</html>

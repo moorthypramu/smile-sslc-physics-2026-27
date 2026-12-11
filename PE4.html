@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetic Effect of Electric Current · SCERT Physics 4 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Magnetic Effect of Electric Current <span>SCERT Physics 4</span></h1>
+        <div class="subhead">Oersted's discovery, right-hand rule, Fleming's left-hand rule, motors, and electric power · Select a question and view the solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">⚡ Magnetic Effect</span>
+            <span>Kerala SCERT · Physics Chapter 4</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Physics Chapter 4: Magnetic Effect of Electric Current)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "Which of the following statements correctly describes the working of a loudspeaker?",
+                steps: [
+                    { text: "A moving coil loudspeaker works on the motor principle." },
+                    { text: "It converts electrical energy into sound (mechanical) energy." },
+                    { text: "<strong>Answer: Electrical energy is converted into sound energy based on the motor principle.</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "In Right Hand Thumb Rule, the thumb indicates the direction of.........",
+                steps: [
+                    { text: "The right-hand thumb rule is used to find the direction of the magnetic field around a current-carrying conductor." },
+                    { text: "The thumb points in the direction of the electric current, and the curled fingers indicate the magnetic field." },
+                    { text: "<strong>Answer: Electric current</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Which of the following device works on motor principle? (Generator, Transformer, Inductor, Moving coil loudspeaker)",
+                steps: [
+                    { text: "The motor principle states that a current-carrying conductor in a magnetic field experiences a force." },
+                    { text: "A moving coil loudspeaker uses this principle to vibrate the voice coil and produce sound." },
+                    { text: "<strong>Answer: Moving coil loudspeaker</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Find the relation: (i) Electric iron : Heating effect (ii) Electric motor : ............",
+                steps: [
+                    { text: "An electric iron uses the heating effect of electric current." },
+                    { text: "An electric motor uses the magnetic effect of electric current (motor principle) to produce mechanical energy." },
+                    { text: "<strong>Answer: Magnetic effect</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Which of the following is not a part of moving coil loudspeaker? (voice coil, diaphragm, permanent magnet, slip rings)",
+                steps: [
+                    { text: "A moving coil loudspeaker consists of a voice coil, diaphragm, and permanent (field) magnets." },
+                    { text: "Slip rings (or split rings) are parts of a motor or generator, not a loudspeaker." },
+                    { text: "<strong>Answer: Slip rings</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "The prominent effect produced when a current passes through a solenoid is.........",
+                steps: [
+                    { text: "A solenoid is a coil of wire that acts like a magnet when current passes through it." },
+                    { text: "This is the magnetic effect of electric current." },
+                    { text: "<strong>Answer: Magnetic effect</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Name the arrangement in a DC motor to sustain the rotation of the armature in one direction.",
+                steps: [
+                    { text: "A split ring commutator (or split rings) reverses the direction of current in the armature coil every half rotation." },
+                    { text: "This ensures the coil continues to rotate in the same direction." },
+                    { text: "<strong>Answer: Split ring commutator</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Which part of a DC motor does not move? (Armature, split rings, graphite brushes)",
+                steps: [
+                    { text: "The armature rotates, and the split rings rotate with it." },
+                    { text: "The graphite brushes are stationary and maintain contact with the rotating split rings." },
+                    { text: "<strong>Answer: Graphite brushes</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "Select and write the device that works on the motor principle. (AC generator, moving coil microphone, DC generator, moving coil loudspeaker)",
+                steps: [
+                    { text: "Generators work on electromagnetic induction." },
+                    { text: "A moving coil microphone works on the generator principle (electromagnetic induction)." },
+                    { text: "A moving coil loudspeaker works on the motor principle." },
+                    { text: "<strong>Answer: Moving coil loudspeaker</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "What magnetic polarity will the end of a solenoid exhibit when current flows in an anticlockwise direction?",
+                steps: [
+                    { text: "If the current flows in an anticlockwise direction, the end of the solenoid acts as a North pole." },
+                    { text: "(Clockwise current makes it a South pole, anticlockwise makes it a North pole)." },
+                    { text: "<strong>Answer: North pole</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "Correct the statement by changing the underlined words: 'The direction of deflection of magnetic needle placed near a current carrying conductor depend up on the intensity of electric current through that conductor'.",
+                steps: [
+                    { text: "The direction of deflection of the magnetic needle depends on the *direction* of the electric current, not the intensity." },
+                    { text: "The *intensity* of the current affects the *magnitude* of the deflection, but the *direction* is determined by the current's direction." },
+                    { text: "<strong>Answer: Change 'intensity' to 'direction'.</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "Find the odd one out: (Armature, graphite brush, voice coil, split rings)",
+                steps: [
+                    { text: "Armature, graphite brush, and split rings are parts of a DC motor." },
+                    { text: "The voice coil is a part of a loudspeaker." },
+                    { text: "<strong>Answer: Voice coil</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "Explain the working of split ring commutator.",
+                steps: [
+                    { text: "The split ring commutator is a split ring that reverses the direction of current in the armature coil every half rotation." },
+                    { text: "This reversal ensures that the force on the coil always acts in the same rotational direction." },
+                    { text: "As a result, the armature continues to rotate in one direction." },
+                    { text: "<strong>Answer: It reverses the current direction to keep the motor rotating in one direction.</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "Draw the magnetic field pattern around a vertical straight conductor carrying current downward.",
+                steps: [
+                    { text: "According to the right-hand thumb rule, if the current is downward, the magnetic field lines form clockwise concentric circles around the conductor." },
+                    { text: "(Drawing instruction: Draw a vertical line with an arrow pointing down. Draw concentric circles around it with clockwise arrows.)" }
+                ]
+            },
+            {
+                id: 15,
+                title: "A conductor kept in a magnetic field experiences a force when current passes through it. a) Name the rule. b) Name any two devices that work based on this principle.",
+                steps: [
+                    { text: "a) Fleming's Left Hand Rule helps us find the direction of the force." },
+                    { text: "b) Devices: Electric motor, Moving coil loudspeaker." },
+                    { text: "<strong>Answer: (a) Fleming's Left Hand Rule, (b) Electric motor, moving coil loudspeaker.</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "Classify: 'The magnetism is permanent', 'The polarity can be changed', 'The magnetism is temporary', 'The polarity cannot be changed'.",
+                steps: [
+                    { text: "<strong>Bar magnet:</strong> The magnetism is permanent, and the polarity cannot be changed." },
+                    { text: "<strong>Current carrying Solenoid:</strong> The magnetism is temporary, and the polarity can be changed." }
+                ]
+            },
+            {
+                id: 17,
+                title: "Observe the schematic diagram of a device. a) Identify the device and energy change. b) Name parts P and Q. c) State the rule for motion. d) Function of part Q.",
+                steps: [
+                    { text: "a) The device is an Electric Motor. Energy change: Electrical energy → Mechanical energy." },
+                    { text: "b) P is the Armature (coil), Q is the Split ring commutator." },
+                    { text: "c) Fleming's Left Hand Rule." },
+                    { text: "d) Part Q (split ring) reverses the direction of current in the coil to keep it rotating in one direction." }
+                ]
+            },
+            {
+                id: 18,
+                title: "DC flows through a solenoid. a) What is the polarity if current is clockwise at that end? b) Suggest a method to interchange the magnetic strength.",
+                steps: [
+                    { text: "a) If the current is clockwise, the end acts as a South pole." },
+                    { text: "b) To interchange the polarity, reverse the direction of the current (change battery terminals)." }
+                ]
+            },
+            {
+                id: 19,
+                title: "A freely moving conductor AB is in a magnetic field. a) What happens when electricity flows? b) Reason? c) What if current is reversed?",
+                steps: [
+                    { text: "a) The conductor will be deflected (moved)." },
+                    { text: "b) A current-carrying conductor in a magnetic field experiences a force (motor principle)." },
+                    { text: "c) The direction of deflection will be reversed, because the direction of force reverses when the current direction is reversed." }
+                ]
+            },
+            {
+                id: 20,
+                title: "A straight conductor AB is arranged parallel to a magnetic needle. a) Direction of deflection when switched on? b) Reason? c) Method to reverse deflection?",
+                steps: [
+                    { text: "a) The North pole will deflect towards the West (if current is from A to B)." },
+                    { text: "b) The magnetic field produced by the current interacts with the magnetic field of the needle, causing a force." },
+                    { text: "c) Reverse the direction of current (change battery polarity) or reverse the positions of A and B." }
+                ]
+            },
+            {
+                id: 21,
+                title: "Unit Test (1 Mark): From the list, identify the correct statements related to Fleming's left-hand rule. a) Thumb indicates force. b) Forefinger indicates current.",
+                steps: [
+                    { text: "In Fleming's Left Hand Rule: Thumb = Force (motion), Forefinger = Magnetic Field, Middle finger = Current." },
+                    { text: "Statement (a) is correct. Statement (b) is incorrect (forefinger shows field, middle finger shows current)." },
+                    { text: "<strong>Answer: Only (a) is correct.</strong>" }
+                ]
+            },
+            {
+                id: 22,
+                title: "Unit Test (2 Marks): a) Two main parts of a moving coil loudspeaker. b) Working principle.",
+                steps: [
+                    { text: "a) Main parts: Voice coil and Field magnets (or Diaphragm)." },
+                    { text: "b) Working principle: Motor principle (a current-carrying coil in a magnetic field experiences a force)." },
+                    { text: "<strong>Answer: (a) Voice coil, magnet/diaphragm, (b) Motor principle.</strong>" }
+                ]
+            },
+            {
+                id: 23,
+                title: "Unit Test (3 Marks): Write 3 differences between a bar magnet and a solenoid.",
+                steps: [
+                    { text: "1. Bar magnet: Magnetism is permanent. Solenoid: Magnetism is temporary." },
+                    { text: "2. Bar magnet: Magnetic strength cannot be varied. Solenoid: Magnetic strength can be varied." },
+                    { text: "3. Bar magnet: Polarity cannot be changed. Solenoid: Polarity can be changed." }
+                ]
+            },
+            {
+                id: 24,
+                title: "Unit Test (4 Marks): A conductor is hung freely between the poles of a magnet. a) What happens when current is passed? b) Explain the reason. c) Which law helps explain this?",
+                steps: [
+                    { text: "a) The conductor will move (deflect)." },
+                    { text: "b) A current-carrying conductor experiences a force in a magnetic field." },
+                    { text: "c) Fleming's Left Hand Rule." }
+                ]
+            },
+            {
+                id: 25,
+                title: "Which of these devices can produce the heating effect of electric current? (a) Mixie (b) Electric kettle (c) Electric iron (d) Electric fan. i. c,d ii. b,c iii. b,c,d iv. All",
+                steps: [
+                    { text: "Electric kettle (b) and electric iron (c) are designed to produce heat." },
+                    { text: "Mixie (a) and fan (d) produce mechanical energy." },
+                    { text: "<strong>Answer: ii. b, c</strong>" }
+                ]
+            },
+            {
+                id: 26,
+                title: "According to Joule's law, if the current is halved, the heat produced in the conductor... (a) halves (b) doubles (c) becomes a quarter (d) remains unchanged",
+                steps: [
+                    { text: "Joule's law: H = I²Rt." },
+                    { text: "If current (I) is halved (I/2), then H becomes (I/2)²Rt = (1/4)I²Rt = H/4." },
+                    { text: "So the heat becomes a quarter." },
+                    { text: "<strong>Answer: c) becomes a quarter</strong>" }
+                ]
+            },
+            {
+                id: 27,
+                title: "Statement (A): If current is doubled, heat becomes four times. Reason (R): Heat is directly proportional to the square of the current. Which is correct?",
+                steps: [
+                    { text: "H = I²Rt. If I → 2I, H → 4H. Statement A is correct." },
+                    { text: "The reason R correctly states this law." },
+                    { text: "R is the correct explanation of A." },
+                    { text: "<strong>Answer: b) A and R are correct and R is the correct explanation of A.</strong>" }
+                ]
+            },
+            {
+                id: 28,
+                title: "Nichrome is an alloy used as a heating element. What properties of nichrome help it be used as a heating element?",
+                steps: [
+                    { text: "1. High resistivity (produces more heat)." },
+                    { text: "2. High melting point (does not melt at high temperatures)." },
+                    { text: "3. High oxidation resistance (does not rust easily)." },
+                    { text: "4. Ability to remain red hot for a long time." }
+                ]
+            },
+            {
+                id: 29,
+                title: "If the resistance of a heating device operating at 230 V is 920Ω, what is the amount of heat produced in 5 minutes?",
+                steps: [
+                    { text: "Given: V = 230 V, R = 920 Ω, t = 5 min = 300 s." },
+                    { text: "Heat (H) = (V²/R) × t = (230² / 920) × 300." },
+                    { text: "230² = 52900. 52900 / 920 = 57.5." },
+                    { text: "H = 57.5 × 300 = 17250 J." },
+                    { text: "<strong>Answer: 17250 J</strong>" }
+                ]
+            },
+            {
+                id: 30,
+                title: "Find the amount of heat generated when a soldering iron with a resistance of 92Ω is connected to a 230 V supply for 10 minutes.",
+                steps: [
+                    { text: "Given: V = 230 V, R = 92 Ω, t = 10 min = 600 s." },
+                    { text: "H = (V²/R) × t = (230² / 92) × 600." },
+                    { text: "230² = 52900. 52900 / 92 = 575." },
+                    { text: "H = 575 × 600 = 345000 J." },
+                    { text: "<strong>Answer: 345000 J (or 345 kJ)</strong>" }
+                ]
+            },
+            {
+                id: 31,
+                title: "Which of the following is the commercial unit of electrical energy? (Wh, W, kWh, J)",
+                steps: [
+                    { text: "The commercial unit of electrical energy is the kilowatt-hour (kWh)." },
+                    { text: "<strong>Answer: kWh</strong>" }
+                ]
+            },
+            {
+                id: 32,
+                title: "If 5 LED bulbs of 15W each run for 4 hours, a 50W TV for 3 hours, and 3 fans of 60W each run for 5 hours daily, how many units are consumed in a week?",
+                steps: [
+                    { text: "Daily energy = (5 × 15 × 4) + (50 × 3) + (3 × 60 × 5)." },
+                    { text: "= 300 + 150 + 900 = 1350 Wh = 1.35 kWh (units) per day." },
+                    { text: "Weekly energy = 1.35 × 7 = 9.45 units." },
+                    { text: "<strong>Answer: 9.45 units</strong>" }
+                ]
+            },
+            {
+                id: 33,
+                title: "What will be the power of an electrical appliance marked 100 W and 230 V when operated at 115 V?",
+                steps: [
+                    { text: "Resistance R = V² / P = (230)² / 100 = 52900 / 100 = 529 Ω." },
+                    { text: "New power at 115 V: P = V² / R = (115)² / 529 = 13225 / 529 = 25 W." },
+                    { text: "<strong>Answer: 25 W</strong>" }
+                ]
+            },
+            {
+                id: 34,
+                title: "How much heat energy is generated when a grinder with a power of 500W is operated for half an hour?",
+                steps: [
+                    { text: "Given: P = 500 W, t = 0.5 hour = 1800 s." },
+                    { text: "Energy (Heat) = P × t = 500 × 1800 = 900000 J." },
+                    { text: "<strong>Answer: 900000 J (or 900 kJ)</strong>" }
+                ]
+            },
+            {
+                id: 35,
+                title: "Calculate the amount of heat generated when a heating appliance with a power of 800W operates for 10 minutes.",
+                steps: [
+                    { text: "Given: P = 800 W, t = 10 min = 600 s." },
+                    { text: "H = P × t = 800 × 600 = 480000 J." },
+                    { text: "<strong>Answer: 480000 J (or 480 kJ)</strong>" }
+                ]
+            },
+            {
+                id: 36,
+                title: "Calculate the cost of electricity for 30 days at Rs. 5 per unit. (5 fans of 50W for 4h, 5 LED bulbs of 12W for 8h, grinder 800W for 1h, iron 500W for 1h daily)",
+                steps: [
+                    { text: "Daily energy (in Wh): Fans = 5×50×4 = 1000 Wh." },
+                    { text: "Bulbs = 5×12×8 = 480 Wh." },
+                    { text: "Grinder = 800×1 = 800 Wh." },
+                    { text: "Iron = 500×1 = 500 Wh." },
+                    { text: "Total daily = 1000 + 480 + 800 + 500 = 2780 Wh = 2.78 kWh (units)." },
+                    { text: "30 days = 2.78 × 30 = 83.4 units." },
+                    { text: "Cost = 83.4 × 5 = Rs. 417." },
+                    { text: "<strong>Answer: Rs. 417</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

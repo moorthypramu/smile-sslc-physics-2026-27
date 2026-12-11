@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric Energy · SCERT Physics 5 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Electric Energy: Consumption and Conservation <span>SCERT Physics 5</span></h1>
+        <div class="subhead">Heating effect, Joule's law, electric power, energy crisis, and carbon footprint · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">⚡ Electric Energy</span>
+            <span>Kerala SCERT · Physics Chapter 5</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Physics Chapter 5: Electric Energy)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "Some electrical appliances are given: (a) Mixie (b) Electric kettle (c) Electric iron (d) Electric fan. Which of these devices can produce the heating effect of electric current?",
+                steps: [
+                    { text: "The heating effect is produced by appliances designed to convert electrical energy into heat." },
+                    { text: "Electric kettle (b) and Electric iron (c) produce heat." },
+                    { text: "Mixie (a) and Electric fan (d) produce mechanical energy." },
+                    { text: "<strong>Answer: ii) b, c</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "According to Joule's law, if the current is halved, the heat produced in the conductor... (a) halves (b) doubles (c) becomes a quarter (d) remains unchanged",
+                steps: [
+                    { text: "Joule's law: H = I²Rt." },
+                    { text: "If current (I) is halved (I/2), then H = (I/2)²Rt = (1/4)I²Rt = H/4." },
+                    { text: "So, the heat becomes a quarter." },
+                    { text: "<strong>Answer: c) becomes a quarter</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Statement (A): If current is doubled, heat becomes four times. Reason (R): Heat is directly proportional to the square of the current. Which is correct?",
+                steps: [
+                    { text: "H = I²Rt. If I → 2I, then H → 4H. So Statement A is correct." },
+                    { text: "The reason R correctly states this law." },
+                    { text: "R is the correct explanation of A." },
+                    { text: "<strong>Answer: b) A and R are correct and R is the correct explanation of A.</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Nichrome is an alloy used as a heating element. What properties of nichrome help it be used as a heating element?",
+                steps: [
+                    { text: "1. High resistivity (produces more heat)." },
+                    { text: "2. High melting point (does not melt at high temperatures)." },
+                    { text: "3. High oxidation resistance (does not rust easily)." },
+                    { text: "4. Ability to remain red hot for a long time." }
+                ]
+            },
+            {
+                id: 5,
+                title: "If the resistance of a heating device operating at 230 V is 920Ω, what is the amount of heat produced in 5 minutes?",
+                steps: [
+                    { text: "Given: V = 230 V, R = 920 Ω, t = 5 min = 300 s." },
+                    { text: "Heat (H) = (V²/R) × t = (230² / 920) × 300." },
+                    { text: "230² = 52900. 52900 / 920 = 57.5." },
+                    { text: "H = 57.5 × 300 = 17250 J." },
+                    { text: "<strong>Answer: 17250 J</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Find the amount of heat generated when a soldering iron with a resistance of 92Ω is connected to a 230 V supply for 10 minutes.",
+                steps: [
+                    { text: "Given: V = 230 V, R = 92 Ω, t = 10 min = 600 s." },
+                    { text: "H = (V²/R) × t = (230² / 92) × 600." },
+                    { text: "230² = 52900. 52900 / 92 = 575." },
+                    { text: "H = 575 × 600 = 345000 J." },
+                    { text: "<strong>Answer: 345000 J (or 345 kJ)</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Which of the following is the commercial unit of electrical energy? (Wh, W, kWh, J)",
+                steps: [
+                    { text: "The commercial unit of electrical energy is the kilowatt-hour (kWh)." },
+                    { text: "<strong>Answer: kWh</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "If 5 LED bulbs of 15W each run for 4 hours, a 50W TV for 3 hours, and 3 fans of 60W each run for 5 hours daily, how many units are consumed in a week?",
+                steps: [
+                    { text: "Daily energy = (5 × 15 × 4) + (50 × 3) + (3 × 60 × 5)." },
+                    { text: "= 300 + 150 + 900 = 1350 Wh = 1.35 kWh (units) per day." },
+                    { text: "Weekly energy = 1.35 × 7 = 9.45 units." },
+                    { text: "<strong>Answer: 9.45 units</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "What will be the power of an electrical appliance marked 100 W and 230 V when operated at 115 V?",
+                steps: [
+                    { text: "Resistance R = V² / P = (230)² / 100 = 52900 / 100 = 529 Ω." },
+                    { text: "New power at 115 V: P = V² / R = (115)² / 529 = 13225 / 529 = 25 W." },
+                    { text: "<strong>Answer: 25 W</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "a) What is meant by energy crisis? b) What can we do in our homes to reduce energy crisis?",
+                steps: [
+                    { text: "a) Energy crisis is the increase in demand for energy and the decrease in its availability." },
+                    { text: "b) Use energy-efficient appliances (LEDs), switch off appliances when not in use, use solar panels, and avoid energy wastage." }
+                ]
+            },
+            {
+                id: 11,
+                title: "What should be included in a seminar on how to reduce carbon footprint?",
+                steps: [
+                    { text: "1. Reducing domestic energy consumption." },
+                    { text: "2. Avoiding food waste." },
+                    { text: "3. Using public transport instead of private vehicles." },
+                    { text: "4. Reducing, reusing, and recycling waste." },
+                    { text: "5. Spreading awareness in society." }
+                ]
+            },
+            {
+                id: 12,
+                title: "How much heat energy is generated when a grinder with a power of 500W is operated for half an hour?",
+                steps: [
+                    { text: "Given: P = 500 W, t = 0.5 hour = 1800 s." },
+                    { text: "Energy (Heat) = P × t = 500 × 1800 = 900000 J." },
+                    { text: "<strong>Answer: 900000 J (or 900 kJ)</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "Unit Test (1 Mark): What is the commercial unit of electrical energy?",
+                steps: [
+                    { text: "The commercial unit of electrical energy is the kilowatt-hour (kWh)." },
+                    { text: "<strong>Answer: kWh (kilowatt-hour)</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "Unit Test (2 Marks): Calculate the amount of heat generated when a heating appliance with a power of 800W operates for 10 minutes.",
+                steps: [
+                    { text: "Given: P = 800 W, t = 10 min = 600 s." },
+                    { text: "H = P × t = 800 × 600 = 480000 J." },
+                    { text: "<strong>Answer: 480000 J (or 480 kJ)</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "Unit Test (3 Marks): a) What is meant by carbon footprint? b) Write ways to reduce carbon footprint.",
+                steps: [
+                    { text: "a) Carbon footprint is the quantity of greenhouse gases emitted into the atmosphere, expressed as an equivalent measure of carbon dioxide." },
+                    { text: "b) Ways to reduce: reduce domestic energy consumption, avoid food waste, use public transport, and use reusable products." }
+                ]
+            },
+            {
+                id: 16,
+                title: "Unit Test (4 Marks): Calculate the cost of electricity for 30 days at Rs. 5 per unit. (5 fans of 50W for 4h, 5 LED bulbs of 12W for 8h, grinder 800W for 1h, iron 500W for 1h daily)",
+                steps: [
+                    { text: "Daily energy (in Wh): Fans = 5×50×4 = 1000 Wh." },
+                    { text: "Bulbs = 5×12×8 = 480 Wh." },
+                    { text: "Grinder = 800×1 = 800 Wh." },
+                    { text: "Iron = 500×1 = 500 Wh." },
+                    { text: "Total daily = 1000 + 480 + 800 + 500 = 2780 Wh = 2.78 kWh (units)." },
+                    { text: "30 days = 2.78 × 30 = 83.4 units." },
+                    { text: "Cost = 83.4 × 5 = Rs. 417." },
+                    { text: "<strong>Answer: Rs. 417</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

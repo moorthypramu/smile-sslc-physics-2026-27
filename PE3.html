@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The World of Colours and Vision · SCERT Physics 3 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 The World of Colours and Vision <span>SCERT Physics 3</span></h1>
+        <div class="subhead">Dispersion, electromagnetic spectrum, scattering, and eye defects · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">🌈 Colours and Vision</span>
+            <span>Kerala SCERT · Physics Chapter 3</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Physics Chapter 3: The World of Colours and Vision)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "The orderly arrangement of the component colors in white light is called ------.",
+                steps: [
+                    { text: "The splitting of white light into its component colours is called dispersion." },
+                    { text: "The orderly arrangement of these colours is known as the spectrum." },
+                    { text: "<strong>Answer: Spectrum</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "The phenomenon of splitting up of a composite light into its component colours is called ------.",
+                steps: [
+                    { text: "When composite light (like white light) passes through a prism, it splits into its constituent colours." },
+                    { text: "This phenomenon is called dispersion of light." },
+                    { text: "<strong>Answer: Dispersion</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Which of the following statements is/are correct regarding the dispersion of light? I. Deviation depends only on wavelength. II. Shorter wavelength = more deviation. III. Deviation depends on refractive index and wavelength. IV. Longer wavelength = less deviation.",
+                steps: [
+                    { text: "Statement I is false because deviation depends on both the refractive index of the medium and the wavelength." },
+                    { text: "Statement II is correct (violet deviates more)." },
+                    { text: "Statement III is correct." },
+                    { text: "Statement IV is correct (red deviates less)." },
+                    { text: "<strong>Answer: b) II, III, IV</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "The image shows light passing through water droplets. (a) Where do light rays undergo refraction? (b) What happens to the refracted light rays inside the water droplets? (c) What color is seen at the outer edge of the rainbow?",
+                steps: [
+                    { text: "(a) Refraction occurs when sunlight enters the water droplet and when it exits the droplet." },
+                    { text: "(b) Inside the droplet, the light undergoes total internal reflection (bounces off the inner surface)." },
+                    { text: "(c) The colour at the outer edge of the rainbow is red (as it deviates the least)." },
+                    { text: "<strong>Answer: (a) At entry and exit, (b) Internal reflection, (c) Red.</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Observe the picture (two prisms placed together). (a) What is the cause of getting white light on the screen? (b) Which phenomena of light are involved here?",
+                steps: [
+                    { text: "(a) The first prism disperses the white light into a spectrum. The second inverted prism recombines these colours back into white light." },
+                    { text: "(b) The phenomena involved are dispersion (first prism) and recombination (second prism)." },
+                    { text: "<strong>Answer: (a) Recombination of colours, (b) Dispersion and Recombination.</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Which is the complementary colour of magenta? (a) Blue (b) Red (c) Green (d) Cyan",
+                steps: [
+                    { text: "Magenta is a secondary colour made by mixing Red and Blue." },
+                    { text: "Its complementary colour is the primary colour that is not part of the mixture (Green)." },
+                    { text: "Magenta + Green → White light." },
+                    { text: "<strong>Answer: c) Green</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Various colour pairs are given. I. Green, Red II. Blue, Cyan III. Magenta, Green IV. Yellow, Blue. Which pairs produce white light?",
+                steps: [
+                    { text: "Complementary colours combine to produce white light." },
+                    { text: "I. Green + Red = Yellow (Not white)." },
+                    { text: "II. Blue + Cyan = Not complementary." },
+                    { text: "III. Magenta + Green = White light." },
+                    { text: "IV. Yellow + Blue = White light." },
+                    { text: "<strong>Answer: c) III, IV</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Fill in the blanks: a) Magenta + Green → .......... b) .......... + Yellow → White light c) Cyan + .......... → White light d) Blue + .......... → Magenta",
+                steps: [
+                    { text: "a) Magenta + Green → White light (Complementary)." },
+                    { text: "b) Blue + Yellow → White light (Complementary)." },
+                    { text: "c) Cyan + Red → White light (Complementary)." },
+                    { text: "d) Blue + Red → Magenta (Secondary colour)." },
+                    { text: "<strong>Answer: a) White light, b) Blue, c) Red, d) Red</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "If Newton's color disk is rotated rapidly, it appears white. (a) What peculiarity of the eye is this due to? (b) Write more examples related to this feature.",
+                steps: [
+                    { text: "(a) This is due to the persistence of vision (the image persists in the eye for about 1/16th of a second)." },
+                    { text: "(b) Examples: 1. A rotating burning stick appears as a ring of fire. 2. Fast-moving rain appears as continuous glass rods. 3. Movies appear as continuous motion." },
+                    { text: "<strong>Answer: (a) Persistence of vision, (b) Rotating fire stick, rain looking like glass rods.</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "A child observes a red flower through a yellow filter. (a) What colour does the child see the flower as? (b) What color will you see if you observe a blue flower through the same filter?",
+                steps: [
+                    { text: "A yellow filter transmits yellow, red, and green light, but absorbs blue." },
+                    { text: "(a) A red flower reflects red light. The yellow filter allows red light to pass through. So the flower appears red." },
+                    { text: "(b) A blue flower reflects blue light. The yellow filter absorbs blue light, so no light passes through. The flower appears black (dark)." },
+                    { text: "<strong>Answer: (a) Red, (b) Black (dark).</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "Complete the table for a Cyan filter: (Green light, Blue light, White light, Yellow light).",
+                steps: [
+                    { text: "A cyan filter is a secondary colour made of blue and green. It transmits blue, green, and cyan, but absorbs red." },
+                    { text: "Green light: Transmits green." },
+                    { text: "Blue light: Transmits blue." },
+                    { text: "White light: Transmits blue and green (appears cyan)." },
+                    { text: "Yellow light (Red + Green): Transmits green only (red is absorbed, so it looks green)." },
+                    { text: "<strong>Answer: Green (Transmits), Blue (Transmits), White (Transmits Blue & Green), Yellow (Transmits Green only).</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "Complete the table for a Green Mango and a Red Apple in Red, Blue, and Magenta light.",
+                steps: [
+                    { text: "A green object reflects green light and absorbs red and blue." },
+                    { text: "Green Mango in Red light: Absorbs red, appears black." },
+                    { text: "Green Mango in Blue light: Absorbs blue, appears black." },
+                    { text: "Green Mango in Magenta light (Red + Blue): Absorbs both, appears black." },
+                    { text: "A red object reflects red light and absorbs blue and green." },
+                    { text: "Red Apple in Red light: Reflects red, appears red." },
+                    { text: "Red Apple in Blue light: Absorbs blue, appears black." },
+                    { text: "Red Apple in Magenta light (Red + Blue): Reflects red, appears red." },
+                    { text: "<strong>Answer: Mango - Black, Black, Black. Apple - Red, Black, Red.</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "Which colour is scattered the most when sunlight passes through the atmosphere? How is scattering related to wavelength?",
+                steps: [
+                    { text: "Colours with shorter wavelengths are scattered more." },
+                    { text: "Violet and blue have the shortest wavelengths, so they scatter the most." },
+                    { text: "Scattering is inversely proportional to the fourth power of wavelength (Rayleigh scattering)." },
+                    { text: "<strong>Answer: Blue/Violet is scattered most; shorter wavelength = more scattering.</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "In winter, paths of light through the gaps of the branches of trees can be seen clearly due to scattering. (a) What phenomenon is this? (b) How is it related to the size of the particles?",
+                steps: [
+                    { text: "(a) This is known as the Tyndall effect." },
+                    { text: "(b) Scattering depends on the size of the particles. If the particle size is larger than the wavelength of light, light is scattered equally in all directions, making the path visible." },
+                    { text: "<strong>Answer: (a) Tyndall effect, (b) Larger particles scatter all colours equally, making the beam visible.</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "The colour of the sun appears red at sunrise and sunset. Which light phenomenon is this related to?",
+                steps: [
+                    { text: "At sunrise and sunset, sunlight passes through a thicker layer of the atmosphere." },
+                    { text: "The shorter wavelengths (blue, green) are scattered away." },
+                    { text: "The longer wavelengths (red, orange) reach our eyes directly." },
+                    { text: "This is due to the scattering of light." },
+                    { text: "<strong>Answer: Scattering of light.</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "How far away is the near point of a person with Myopia?",
+                steps: [
+                    { text: "Myopia (short-sightedness) means the person can see nearby objects clearly but cannot see distant objects." },
+                    { text: "The near point is usually normal (25 cm), but the far point is much closer than infinity." },
+                    { text: "<strong>Answer: The near point is typically 25 cm (normal), but the far point is reduced.</strong>" }
+                ]
+            },
+            {
+                id: 17,
+                title: "What are the difficulties faced by a person with long sightedness? What is the reason? How can it be rectified?",
+                steps: [
+                    { text: "Difficulties: Cannot see nearby objects clearly (far point is normal, but near point is >25 cm)." },
+                    { text: "Reason: The size of the eyeball is smaller than normal, or the power of the eye lens is less, causing the image to form behind the retina." },
+                    { text: "Rectification: Use a convex lens of suitable power to converge the light rays onto the retina." },
+                    { text: "<strong>Answer: Cannot see near objects; small eyeball/low lens power; corrected by convex lens.</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "Prepare notes on the consequences of light pollution for a class seminar.",
+                steps: [
+                    { text: "1. Disruption of ecosystems (affects animal behavior, migration, and reproduction)." },
+                    { text: "2. Harm to human health (disturbed sleep cycles, melatonin suppression)." },
+                    { text: "3. Wastage of energy and money." },
+                    { text: "4. Loss of visibility of stars and the night sky for astronomers." },
+                    { text: "5. Glare and reduced visibility on roads, causing accidents." },
+                    { text: "<strong>Answer: (Any 4 points on ecological, health, and economic impacts).</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "Observe the figure (image formed in front of the retina). (a) Which eye defect does the picture indicate? (b) What are the causes? (c) How can this defect be rectified?",
+                steps: [
+                    { text: "(a) The image is formed in front of the retina, indicating Myopia (short-sightedness)." },
+                    { text: "(b) Causes: The eyeball is larger than normal, or the power of the eye lens is more than normal." },
+                    { text: "(c) Rectification: Use a concave (diverging) lens of suitable power." },
+                    { text: "<strong>Answer: (a) Myopia, (b) Larger eyeball/high lens power, (c) Concave lens.</strong>" }
+                ]
+            },
+            {
+                id: 20,
+                title: "Statements: a) Near point > 25 cm. b) Solved by convex lens. c) Power of lens is higher. d) Small eyeball. What is appropriate regarding long sightedness? I) a, b, d II) a, c, d III) c, d IV) only b",
+                steps: [
+                    { text: "In hypermetropia (long sightedness), the near point is >25 cm (a is correct)." },
+                    { text: "It is corrected by a convex lens (b is correct)." },
+                    { text: "The power of the eye lens is actually LESS, not higher (c is false)." },
+                    { text: "The eyeball is smaller than normal (d is correct)." },
+                    { text: "<strong>Answer: I) a, b, d</strong>" }
+                ]
+            },
+            {
+                id: 21,
+                title: "Unit Test (1 Mark): The coloured light formed by combining any two primary colours is a ............",
+                steps: [
+                    { text: "Combining two primary colours of light (Red, Green, Blue) forms a secondary colour." },
+                    { text: "<strong>Answer: Secondary colour</strong>" }
+                ]
+            },
+            {
+                id: 22,
+                title: "Unit Test (2 Marks): What is the scientific explanation for using red light for warning lamps?",
+                steps: [
+                    { text: "Red light has the longest wavelength among visible light." },
+                    { text: "Longer wavelengths are scattered the least by fog, smoke, or dust particles." },
+                    { text: "Therefore, red light travels the farthest and remains visible from a long distance." },
+                    { text: "<strong>Answer: Red light has the longest wavelength and scatters the least, making it visible from far away.</strong>" }
+                ]
+            },
+            {
+                id: 23,
+                title: "Unit Test (3 Marks): (a) Write the radiations in the electromagnetic spectrum in descending order of wavelength? (b) Which causes heat? (c) Which helps produce vitamin D?",
+                steps: [
+                    { text: "(a) Descending order of wavelength: Radio waves > Infrared > Visible light > Ultraviolet > X-rays > Gamma rays." },
+                    { text: "(b) Infrared radiation is the main reason for heat in sunlight." },
+                    { text: "(c) Ultraviolet radiation helps produce Vitamin D." },
+                    { text: "<strong>Answer: (a) Radio > Infrared > Visible > UV > X-rays > Gamma, (b) Infrared, (c) Ultraviolet.</strong>" }
+                ]
+            },
+            {
+                id: 24,
+                title: "Unit Test (4 Marks): Observe the figure (image formed behind the retina). (a) Where is the image formed? (b) Can people with such visual defects see an object at infinity? (c) Write the cause and solutions for this eye defect?",
+                steps: [
+                    { text: "(a) The image is formed behind the retina." },
+                    { text: "(b) Yes, they can see distant objects clearly (but not near objects)." },
+                    { text: "(c) Cause: The eyeball is smaller than normal, or the power of the lens is less. Solution: Use a convex lens of suitable power." },
+                    { text: "<strong>Answer: (a) Behind retina, (b) Yes, (c) Small eyeball/less power, corrected by convex lens.</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

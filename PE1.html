@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Waves · SCERT Physics 1 · Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 Sound Waves <span>SCERT Physics 1</span></h1>
+        <div class="subhead">Oscillation, wave motion, reflection, echo, and ultrasonic waves · Select a question and view the step-by-step solution.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 Select a question:</div>
+            <select id="questionSelect" aria-label="Choose a question">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">or quick pick →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ Select a question above to view the step-by-step answer</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">🔊 Sound Waves</span>
+            <span>Kerala SCERT · Physics Chapter 1</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  QUESTION DATA (Physics Chapter 1: Sound Waves)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "An oscillation is...",
+                steps: [
+                    { text: "Oscillation is a periodic motion in which an object moves to and fro at regular intervals of time about its equilibrium position." },
+                    { text: "Option (b) describes one complete to-and-fro movement (from one side to the other and back)." },
+                    { text: "<strong>Answer: b) A movement from one side of the equilibrium position to the other (and back).</strong>" }
+                ]
+            },
+            {
+                id: 2,
+                title: "What type of motion is the movement of a pendulum in a clock, the movement of a swing, etc.?",
+                steps: [
+                    { text: "Both the pendulum in a clock and a swing move to and fro about a central position at regular intervals." },
+                    { text: "This type of motion is called oscillatory motion (or periodic motion)." },
+                    { text: "<strong>Answer: Oscillatory motion / Periodic motion</strong>" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Which is the correct statement about the amplitude in oscillatory motion?",
+                steps: [
+                    { text: "Amplitude is the magnitude of the maximum displacement to one side from the equilibrium position." },
+                    { text: "Option (a) is incomplete, (c) is incorrect because amplitude is measured on one side." },
+                    { text: "<strong>Answer: b) The maximum displacement from the equilibrium position in one direction.</strong>" }
+                ]
+            },
+            {
+                id: 4,
+                title: "A pendulum that completes 20 oscillations in one minute... (a) What is the frequency? (b) What is the period?",
+                steps: [
+                    { text: "Given: Number of oscillations, n = 20. Time, t = 1 minute = 60 seconds." },
+                    { text: "<strong>(a)</strong> Frequency, f = n / t = 20 / 60 = 1/3 Hz ≈ 0.33 Hz." },
+                    { text: "<strong>(b)</strong> Period, T = t / n = 60 / 20 = 3 seconds. (Or T = 1/f = 1/(1/3) = 3 s)." },
+                    { text: "<strong>Answer: (a) 0.33 Hz, (b) 3 s</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "A simple pendulum is a system in which a bob is suspended from a string. (a) How is the length of the string related to the frequency? (b) What is the change in the period when the frequency increases?",
+                steps: [
+                    { text: "<strong>(a)</strong> As the length of the string increases, the period increases. Since frequency is inversely proportional to period, as length increases, frequency decreases. (Length and frequency are inversely related)." },
+                    { text: "<strong>(b)</strong> Period (T) = 1 / Frequency (f). So, if frequency increases, the period decreases." },
+                    { text: "<strong>Answer: (a) Inversely proportional, (b) Period decreases.</strong>" }
+                ]
+            },
+            {
+                id: 6,
+                title: "When a tuning fork marked 512 Hz vibrates, the air around it also vibrates. (a) What does the marking indicate? (b) What is the frequency of the air at this point? (c) What is the name of the phenomenon?",
+                steps: [
+                    { text: "<strong>(a)</strong> The marking '512 Hz' indicates the natural frequency of the tuning fork (it vibrates 512 times per second)." },
+                    { text: "<strong>(b)</strong> The air vibrates at the same frequency, so the frequency is 512 Hz." },
+                    { text: "<strong>(c)</strong> The air vibrating due to the tuning fork is an example of forced vibration." },
+                    { text: "<strong>Answer: (a) Natural frequency, (b) 512 Hz, (c) Forced vibration.</strong>" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Write two situations in which forced vibration is used.",
+                steps: [
+                    { text: "Forced vibration occurs when an object is made to vibrate by an external periodic force." },
+                    { text: "Examples: 1. Vibrating a tuning fork and placing it on a table to amplify the sound. 2. The vibration of the diaphragm in a microphone or speaker. 3. Playing a guitar (the string vibrates the soundboard)." },
+                    { text: "<strong>Answer: (Any two valid examples)</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "A bucket of water, a PVC pipe and a tuning fork are given. Write an experiment in which resonance can be heard using these.",
+                steps: [
+                    { text: "1. Fill the bucket with water." },
+                    { text: "2. Lower the PVC pipe into the water, keeping one end open." },
+                    { text: "3. Strike the tuning fork and hold it near the open end of the pipe." },
+                    { text: "4. Slowly raise or lower the pipe in the water." },
+                    { text: "5. At a specific length of the air column, the sound will suddenly become very loud. This is due to resonance (the natural frequency of the air column matches the frequency of the tuning fork)." },
+                    { text: "<strong>Conclusion: The loud sound indicates resonance.</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "When a tuned tuning fork is placed at the mouth of a PVC pipe lowered into the water and the pipe is slowly raised, a louder sound is sometimes heard. (a) What is the name of the phenomenon? (b) What causes the loudness to increase? (c) What happens to the sound when the loudness increases? (d) Write the name of this phenomenon?",
+                steps: [
+                    { text: "<strong>(a)</strong> The phenomenon is resonance." },
+                    { text: "<strong>(b)</strong> The loudness increases because the natural frequency of the air column in the pipe matches the frequency of the tuning fork." },
+                    { text: "<strong>(c)</strong> The amplitude of the sound wave increases." },
+                    { text: "<strong>(d)</strong> Resonance." },
+                    { text: "<strong>Answer: (a) Resonance, (b) Matching natural frequencies, (c) Amplitude increases, (d) Resonance.</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "What is wave motion?",
+                steps: [
+                    { text: "Wave motion is the continuous propagation of energy received in a part of the medium through vibrations." },
+                    { text: "<strong>Answer: Wave motion is the propagation of energy through a medium due to vibrations.</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "Select the correct one from the statements: Sound requires a medium to travel. Sound is a mechanical wave.",
+                steps: [
+                    { text: "Sound cannot travel through a vacuum; it needs a medium (solid, liquid, or gas). So, the first statement is correct." },
+                    { text: "Waves that require a medium to travel are called mechanical waves. So, the second statement is also correct." },
+                    { text: "<strong>Answer: c) Both statements are correct.</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "Waves that travel as pressure fields belong to which category?",
+                steps: [
+                    { text: "Waves that travel as pressure fields are longitudinal waves (e.g., sound waves)." },
+                    { text: "<strong>Answer: Longitudinal waves / Mechanical waves.</strong>" }
+                ]
+            },
+            {
+                id: 13,
+                title: "All electromagnetic waves are ............waves",
+                steps: [
+                    { text: "Electromagnetic waves do not require a medium to travel. They are transverse waves." },
+                    { text: "<strong>Answer: Transverse</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "In a transverse wave, the part that rises above the equilibrium position is known as.....",
+                steps: [
+                    { text: "The part higher than the equilibrium position is called a crest." },
+                    { text: "<strong>Answer: Crest</strong>" }
+                ]
+            },
+            {
+                id: 15,
+                title: "Observe the picture (graph of a wave). (a) What is the amplitude? (b) What is the frequency? (c) Find the speed of the wave if the distance between two adjacent peaks is 16 m.",
+                steps: [
+                    { text: "<strong>(a)</strong> The amplitude is the maximum displacement from the equilibrium position. From the graph, it is 10 cm (0.1 m)." },
+                    { text: "<strong>(b)</strong> The wave completes one full cycle in 4 seconds (from 0 to 4s). So, Period (T) = 4 s. Frequency (f) = 1/T = 1/4 = 0.25 Hz." },
+                    { text: "<strong>(c)</strong> The distance between two adjacent peaks is the wavelength (λ) = 16 m. Wave speed (v) = f × λ = 0.25 × 16 = 4 m/s." },
+                    { text: "<strong>Answer: (a) 10 cm, (b) 0.25 Hz, (c) 4 m/s</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "A sound wave has a frequency of 250 Hz. If its wavelength is 1.4 m, what is the speed of the wave?",
+                steps: [
+                    { text: "Given: Frequency (f) = 250 Hz, Wavelength (λ) = 1.4 m." },
+                    { text: "Wave speed (v) = f × λ = 250 × 1.4 = 350 m/s." },
+                    { text: "<strong>Answer: 350 m/s</strong>" }
+                ]
+            },
+            {
+                id: 17,
+                title: "Define wavelength in a longitudinal wave",
+                steps: [
+                    { text: "In a longitudinal wave, wavelength is the distance between two adjacent compressions or between two adjacent rarefactions." },
+                    { text: "<strong>Answer: Distance between two consecutive compressions or rarefactions.</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "Examine the statements about a wave with constant speed and choose the correct ones. a) As frequency increases, wavelength decreases. b) As frequency increases, wavelength increases. c) As frequency increases, wavelength does not change. d) Frequency and wavelength are inversely proportional.",
+                steps: [
+                    { text: "Wave speed (v) = f × λ. If 'v' is constant, then f and λ are inversely proportional." },
+                    { text: "So, as frequency (f) increases, wavelength (λ) must decrease." },
+                    { text: "Statements (a) and (d) are correct." },
+                    { text: "<strong>Answer: a and d</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "Write two uses of ultrasonic sound waves",
+                steps: [
+                    { text: "1. To break up kidney stones." },
+                    { text: "2. To take images of internal organs (ultrasound scanning)." },
+                    { text: "3. To find the depth of water bodies using SONAR." },
+                    { text: "4. To clean spiral-shaped pipes." },
+                    { text: "<strong>Answer: (Any two)</strong>" }
+                ]
+            },
+            {
+                id: 20,
+                title: "Which scale measures the intensity of earthquakes?",
+                steps: [
+                    { text: "The intensity of earthquakes is measured using the Richter scale (or the Moment Magnitude scale)." },
+                    { text: "<strong>Answer: Richter scale</strong>" }
+                ]
+            },
+            {
+                id: 21,
+                title: "If the speed of sound in water is 1500 m/s, can the echo of a sound emitted at a depth of 50 m be heard? Explain.",
+                steps: [
+                    { text: "The total distance the sound travels to the bottom and back is 2 × 50 = 100 m." },
+                    { text: "Time taken = Distance / Speed = 100 / 1500 = 1/15 s ≈ 0.067 seconds." },
+                    { text: "For an echo to be heard, the time delay must be at least 0.1 seconds (1/10 s) due to the persistence of audibility." },
+                    { text: "Since 0.067 s < 0.1 s, the echo cannot be heard distinctly." },
+                    { text: "<strong>Answer: No, because the time delay is less than 0.1 seconds.</strong>" }
+                ]
+            },
+            {
+                id: 22,
+                title: "Select the factors that affect the natural frequency of an object: i. Length ii. Size iii. Elasticity iv. Nature of the material",
+                steps: [
+                    { text: "Natural frequency depends on length, size, elasticity, and the nature of the material." },
+                    { text: "Therefore, all four factors are correct." },
+                    { text: "<strong>Answer: d) All are correct.</strong>" }
+                ]
+            },
+            {
+                id: 23,
+                title: "Statement: When the length of the string of a simple pendulum is reduced, the number of oscillations increases. Reason: When the length of the pendulum increases, frequency decreases.",
+                steps: [
+                    { text: "If length decreases, the period decreases, meaning it takes less time per oscillation. Thus, the number of oscillations per second (frequency) increases. The statement is correct." },
+                    { text: "The reason correctly states that increasing length decreases frequency. This is a true fact." },
+                    { text: "The reason correctly explains the statement." },
+                    { text: "<strong>Answer: a) The statement and the reason are correct, the reason explains the statement.</strong>" }
+                ]
+            },
+            {
+                id: 24,
+                title: "Select the characteristics related to Longitudinal wave: i. Particles vibrate parallel ii. Compressions and Rarefactions iii. No pressure variations iv. Crests and troughs",
+                steps: [
+                    { text: "In a longitudinal wave: (i) Particles vibrate parallel to propagation, (ii) Compressions and rarefactions are formed, (iii) Pressure variations DO occur." },
+                    { text: "Crests and troughs are for transverse waves (iv)." },
+                    { text: "Therefore, only (i) and (ii) are correct." },
+                    { text: "<strong>Answer: d) i and ii only</strong>" }
+                ]
+            },
+            {
+                id: 25,
+                title: "Why are the ceilings in large halls curved?",
+                steps: [
+                    { text: "Curved ceilings are used to evenly reflect sound waves across the entire hall." },
+                    { text: "This prevents echoes and ensures that the sound reaches all parts of the audience clearly, improving acoustics." },
+                    { text: "<strong>Answer: To evenly distribute reflected sound and improve acoustics.</strong>" }
+                ]
+            },
+            {
+                id: 26,
+                title: "How far does a wave with a frequency of 2000 Hz and a wavelength of 40 cm travel in 4 seconds?",
+                steps: [
+                    { text: "Given: f = 2000 Hz, λ = 40 cm = 0.4 m, t = 4 s." },
+                    { text: "Speed (v) = f × λ = 2000 × 0.4 = 800 m/s." },
+                    { text: "Distance (d) = v × t = 800 × 4 = 3200 m." },
+                    { text: "<strong>Answer: 3200 m</strong>" }
+                ]
+            },
+            {
+                id: 27,
+                title: "Which instrument is used to find the distance to an object under the sea? What are the waves used in this?",
+                steps: [
+                    { text: "The instrument is called SONAR (Sound Navigation and Ranging)." },
+                    { text: "It uses ultrasonic sound waves." },
+                    { text: "<strong>Answer: SONAR, using ultrasonic waves.</strong>" }
+                ]
+            },
+            {
+                id: 28,
+                title: "The frequency of sound that humans can hear is from 20 Hz to 20 KHz, then what is the highest wavelength of sound that humans can hear? (Speed of sound = 350 m/s)",
+                steps: [
+                    { text: "Highest wavelength corresponds to the lowest frequency (since v = f × λ)." },
+                    { text: "Lowest frequency (f) = 20 Hz. Speed (v) = 350 m/s." },
+                    { text: "Wavelength (λ) = v / f = 350 / 20 = 17.5 m." },
+                    { text: "<strong>Answer: 17.5 m</strong>" }
+                ]
+            },
+            {
+                id: 29,
+                title: "When a child standing between two opposite hills clapped his hands, an echo was heard from one hill after 0.4 seconds and from the second hill after 0.6 seconds. What is the distance between the hills? (V = 350 m/s)",
+                steps: [
+                    { text: "Distance to the first hill (d1) = (v × t1) / 2 = (350 × 0.4) / 2 = 70 m." },
+                    { text: "Distance to the second hill (d2) = (v × t2) / 2 = (350 × 0.6) / 2 = 105 m." },
+                    { text: "Total distance between the hills = d1 + d2 = 70 + 105 = 175 m." },
+                    { text: "<strong>Answer: 175 m</strong>" }
+                ]
+            },
+            {
+                id: 30,
+                title: "There is a table in a classroom with a natural frequency of 520 Hz. (a) How many times will the table vibrate in one second if it is tapped on the table? (b) If a tuning fork with a frequency of 256 Hz is excited and its stem is placed on the table, at what frequency will the table vibrate? Why?",
+                steps: [
+                    { text: "<strong>(a)</strong> The natural frequency is 520 Hz, meaning it vibrates 520 times per second." },
+                    { text: "<strong>(b)</strong> The table will vibrate at 256 Hz. This is because of forced vibration: the table is forced to vibrate at the frequency of the external source (the tuning fork)." },
+                    { text: "<strong>Answer: (a) 520 times, (b) 256 Hz, due to forced vibration.</strong>" }
+                ]
+            },
+            {
+                id: 31,
+                title: "If a wave traveling in air at a speed of 350 m/s has a wavelength of 60 m: (a) Can humans hear this sound? Justify. (b) What is this type of sound known as? (c) What natural phenomenon is responsible for the formation of such waves?",
+                steps: [
+                    { text: "<strong>(a)</strong> Frequency = v / λ = 350 / 60 ≈ 5.83 Hz. This is below 20 Hz, so humans cannot hear it." },
+                    { text: "<strong>(b)</strong> Sound waves below 20 Hz are called infrasonic waves." },
+                    { text: "<strong>(c)</strong> Such waves are often produced by natural phenomena like earthquakes." },
+                    { text: "<strong>Answer: (a) No, (b) Infrasonic waves, (c) Earthquakes.</strong>" }
+                ]
+            },
+            {
+                id: 32,
+                title: "Section A (1 score): Read the statements and find the correct conclusion. i. The time for one oscillation is its period. ii. A shorter pendulum takes longer to complete one oscillation than a longer pendulum.",
+                steps: [
+                    { text: "Statement i is correct. Statement ii is false because a shorter pendulum takes less time (smaller period) to complete an oscillation." },
+                    { text: "<strong>Answer: d) Statement i is true and ii is false.</strong>" }
+                ]
+            },
+            {
+                id: 33,
+                title: "Section A (1 score): Which of the following is not related to natural frequency? a) Length b) Size c) Colour d) Elasticity",
+                steps: [
+                    { text: "Natural frequency depends on physical properties like length, size, and elasticity, but not colour." },
+                    { text: "<strong>Answer: c) Colour of the object</strong>" }
+                ]
+            },
+            {
+                id: 34,
+                title: "Section A (1 score): Find and write the mechanical waves from the given (Radio waves, sound waves, light waves, water waves)",
+                steps: [
+                    { text: "Mechanical waves require a medium to travel. Sound waves and water waves require a medium. Radio and light waves are electromagnetic." },
+                    { text: "<strong>Answer: Sound waves, water waves</strong>" }
+                ]
+            },
+            {
+                id: 35,
+                title: "Section B (2 scores): A simple pendulum completes 20 oscillations in a minute. (a) What is its frequency? (b) Calculate the period.",
+                steps: [
+                    { text: "t = 1 min = 60 s, n = 20." },
+                    { text: "(a) Frequency = n / t = 20 / 60 = 0.33 Hz." },
+                    { text: "(b) Period = t / n = 60 / 20 = 3 s." },
+                    { text: "<strong>Answer: (a) 0.33 Hz, (b) 3 s</strong>" }
+                ]
+            },
+            {
+                id: 36,
+                title: "Section B (2 scores): Wave motion is the transmission of energy in the form of disturbance in a part of the medium. (a) What type of wave is a wave that travels in the medium as pressure fields? (b) What is the resulting displacement of a particle in the medium in wave motion?",
+                steps: [
+                    { text: "(a) These are longitudinal waves (mechanical waves)." },
+                    { text: "(b) The particles of the medium do not move from one place to another; they oscillate about their equilibrium positions." },
+                    { text: "<strong>Answer: (a) Longitudinal waves, (b) Particles oscillate about their mean position.</strong>" }
+                ]
+            },
+            {
+                id: 37,
+                title: "Section C (3 marks): The frequency of the Galton whistle used to train dogs is 30000 Hz. (a) Can humans hear its sound? (b) What is the name of such sound waves? (c) Write any two uses of these.",
+                steps: [
+                    { text: "(a) No, the human hearing range is 20 Hz to 20,000 Hz. 30,000 Hz is too high." },
+                    { text: "(b) Sound waves above 20,000 Hz are called ultrasonic waves." },
+                    { text: "(c) Uses: 1. Breaking kidney stones 2. SONAR 3. Ultrasound scanning." },
+                    { text: "<strong>Answer: (a) No, (b) Ultrasonic waves, (c) Any two uses listed.</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  BUILD DROPDOWN
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  BUILD QUICK NUMBER BUTTONS
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  SELECT QUESTION — update dropdown, buttons, and answer panel
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">Step by step</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">No steps available.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>

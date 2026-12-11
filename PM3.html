@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 3: കാഴ്ചയും വർണ്ണങ്ങളുടെ ലോകവും - Interactive Question Bank</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Malayalam', 'Arial', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      padding: 20px;
+      color: #333;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    header {
+      background: #1a237e;
+      color: white;
+      padding: 30px 40px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 10px; font-size: 1.8rem; }
+    header p { margin: 0; opacity: 0.9; }
+    .main {
+      display: flex;
+      min-height: 600px;
+    }
+    .sidebar {
+      width: 380px;
+      background: #f8f9fa;
+      border-right: 1px solid #e0e0e0;
+      overflow-y: auto;
+      max-height: 80vh;
+    }
+    .sidebar h2 {
+      padding: 20px;
+      margin: 0;
+      background: #e3f2fd;
+      color: #1565c0;
+      font-size: 1.1rem;
+    }
+    .q-item {
+      padding: 15px 20px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .q-item:hover { background: #e8f5e9; }
+    .q-item.active { background: #c8e6c9; border-left: 4px solid #4caf50; }
+    .q-topic {
+      font-size: 0.75rem;
+      color: #666;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .q-preview { font-size: 0.9rem; margin-top: 4px; }
+    .content {
+      flex: 1;
+      padding: 30px 40px;
+      overflow-y: auto;
+      max-height: 80vh;
+    }
+    .placeholder {
+      text-align: center;
+      color: #999;
+      padding: 100px 20px;
+    }
+    .placeholder h2 { color: #666; }
+    .question-box {
+      background: #fff3e0;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      border-left: 5px solid #ff9800;
+    }
+    .steps {
+      margin-top: 20px;
+    }
+    .step {
+      background: #f5f5f5;
+      padding: 15px 20px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border-left: 4px solid #2196f3;
+      display: none;
+    }
+    .step.visible { display: block; animation: fadeIn 0.4s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .step h4 { margin: 0 0 8px; color: #1565c0; }
+    .final-answer {
+      background: #e8f5e9;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      border-left: 5px solid #4caf50;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .btn {
+      background: #1a237e;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 15px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #303f9f; }
+    .btn:disabled { background: #ccc; cursor: not-allowed; }
+    .badge {
+      display: inline-block;
+      background: #ff5722;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      margin-left: 8px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #f5f5f5;
+      color: #666;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 768px) {
+      .main { flex-direction: column; }
+      .sidebar { width: 100%; max-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chapter 3: കാഴ്ചയും വർണ്ണങ്ങളുടെ ലോകവും</h1>
+      <p>SMILE PHYSICS 2026-27 | Interactive Question Bank with Step-by-Step Answers</p>
+    </header>
+    <div class="main">
+      <div class="sidebar">
+        <h2>ചോദ്യങ്ങൾ തിരഞ്ഞെടുക്കുക</h2>
+        <div id="q-list"></div>
+      </div>
+      <div class="content" id="content">
+        <div class="placeholder">
+          <h2>ഇടതുവശത്തുനിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</h2>
+          <p>Step-by-step ഉത്തരം കാണാൻ ചോദ്യത്തിൽ ക്ലിക്ക് ചെയ്യുക</p>
+        </div>
+      </div>
+    </div>
+    <footer>
+      Based on Kerala SCERT Class 10 Physics - Chapter 3 | For educational purposes only
+    </footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 1,
+        topic: "പ്രകാശപകർത്തനം",
+        preview: "സമന്ത്രിത പ്രകാശം ലോകവർണ്ണനാളാട്ടി ബോകിലിയുന്ന പ്രതിഭാസം",
+        question: "1) സമന്ത്രിത പ്രകാശം ലോകവർണ്ണനാളാട്ടി ബോകിലിയുന്ന പ്രതിഭാസമാണ് ______.",
+        steps: [
+          { title: "പ്രതിഭാസത്തിന്റെ നിർവചനം", text: "വെള്ള പ്രകാശം (white light) ഒരു പ്രിസത്തിലൂടെ കടന്നുപോകുമ്പോൾ അത് അതിന്റെ ഘടകവർണ്ണങ്ങളായി (VIBGYOR) വിഭജിക്കപ്പെടുന്ന പ്രതിഭാസമാണ് പ്രകാശപകർത്തനം." },
+          { title: "കാരണം", text: "വ്യത്യസ്ത വർണ്ണങ്ങളുടെ തരംഗദൈർഘ്യം വ്യത്യസ്തമായതിനാൽ മാധ്യമത്തിന്റെ അപവർത്തനാങ്കം വ്യത്യസ്തമാണ്. തരംഗദൈർഘ്യം കുറഞ്ഞ വർണ്ണത്തിന് (വയലറ്റ്) കൂടുതൽ വ്യതിചലനവും, തരംഗദൈർഘ്യം കൂടിയ വർണ്ണത്തിന് (ചുവപ്പ്) കുറഞ്ഞ വ്യതിചലനവും സംഭവിക്കുന്നു." },
+          { title: "ഉത്തരം", text: "പ്രകാശപകർത്തനം (Dispersion of light)" }
+        ],
+        answer: "പ്രകാശപകർത്തനം"
+      },
+      {
+        id: 2,
+        topic: "പ്രകാശപകർത്തനം",
+        preview: "വെള്ളപ്രകാശത്തിലെ വർണ്ണങ്ങളുടെ ബാൻഡ്",
+        question: "2) വെള്ളപ്രകാശത്തിലെ ലോകവർണ്ണനാളുടെ ഫലമായ വിതരണത്തെ ______ എന്നു പറയുന്നു.",
+        steps: [
+          { title: "നിർവചനം", text: "വെള്ള പ്രകാശം പ്രിസത്തിലൂടെ കടന്നുപോകുമ്പോൾ ലഭിക്കുന്ന വർണ്ണങ്ങളുടെ ബാൻഡിനെ സ്പെക്ട്രം എന്ന് പറയുന്നു." },
+          { title: "ക്രമം", text: "VIBGYOR ക്രമത്തിലാണ് വർണ്ണങ്ങൾ ക്രമീകരിക്കപ്പെട്ടിരിക്കുന്നത്: Violet, Indigo, Blue, Green, Yellow, Orange, Red." },
+          { title: "ഉത്തരം", text: "സ്പെക്ട്രം (Spectrum)" }
+        ],
+        answer: "സ്പെക്ട്രം"
+      },
+      {
+        id: 3,
+        topic: "മഴവില്ല്",
+        preview: "ജലകണികയിലൂടെ പ്രകാശം കടന്നുപോകുന്നത്",
+        question: "4) പ്രകാശം ജലകണികയിലൂടെ കടന്നു പോകുന്ന ചിത്രം നിരീക്ഷിച്ച് ഉത്തരമെഴുതുക.<br><br>a) ജലകണികകളിലൂടെ കടന്നു പോകുന്ന പ്രകാശരശ്മികൾക്ക് എത്ര പ്രാവശ്യം അപവർത്തനം സംഭവിക്കുന്നു?<br>b) അപവർത്തനം സംഭവിക്കുന്ന പ്രകാശരശ്മിക്ക് ജലകണികയ്ക്കുള്ളിൽ എന്ത് സംഭവിക്കുന്നു?<br>c) മഴവില്ലിന്റെ പുറം അരികിൽ കാണപ്പെടുന്ന വർണ്ണം ഏത്?",
+        steps: [
+          { title: "മഴവില്ലിന്റെ രൂപീകരണം", text: "മഴവില്ല് രൂപപ്പെടുന്നത് സൂര്യപ്രകാശം അന്തരീക്ഷത്തിലെ ജലകണികകളിൽ അപവർത്തനം, ആന്തരപ്രതിഫലനം, വീണ്ടും അപവർത്തനം എന്നിവ സംഭവിക്കുന്നതിലൂടെയാണ്." },
+          { title: "a) അപവർത്തനങ്ങളുടെ എണ്ണം", text: "ജലകണികയിൽ പ്രവേശിക്കുമ്പോൾ ഒരു അപവർത്തനവും, പുറത്തുവരുമ്പോൾ മറ്റൊരു അപവർത്തനവും സംഭവിക്കുന്നു. അതായത് രണ്ട് പ്രാവശ്യം അപവർത്തനം." },
+          { title: "b) ഉള്ളിൽ സംഭവിക്കുന്നത്", text: "ജലകണികയ്ക്കുള്ളിൽ ഒരു പ്രാവശ്യം ആന്തരപ്രതിഫലനം (total internal reflection) സംഭവിക്കുന്നു." },
+          { title: "c) പുറം അരികിലെ വർണ്ണം", text: "മഴവില്ലിന്റെ പുറം അരികിൽ ചുവപ്പ് വർണ്ണവും അകത്തെ അരികിൽ വയലറ്റ് വർണ്ണവുമാണ് കാണപ്പെടുന്നത്. കാരണം ചുവപ്പ് കുറഞ്ഞ വ്യതിചലനവും വയലറ്റ് കൂടുതൽ വ്യതിചലനവും ഉള്ളതിനാലാണ്." }
+        ],
+        answer: "a) 2 പ്രാവശ്യം &nbsp; b) ആന്തരപ്രതിഫലനം &nbsp; c) ചുവപ്പ്"
+      },
+      {
+        id: 4,
+        topic: "പ്രാഥമിക & ദ്വിതീയ വർണ്ണങ്ങൾ",
+        preview: "രണ്ട് പ്രാഥമിക വർണ്ണങ്ങൾ ചേർന്നുണ്ടാകുന്നത്",
+        question: "1) ഏതെങ്കിലും രണ്ട് പ്രാഥമിക വർണ്ണ പ്രകാശങ്ങൾ ചേർന്നുണ്ടാകുന്ന വർണ്ണപ്രകാശമാണ് ______.",
+        steps: [
+          { title: "പ്രാഥമിക വർണ്ണങ്ങൾ", text: "പ്രാഥമിക വർണ്ണങ്ങൾ (Primary colours): ചുവപ്പ് (Red), പച്ച (Green), നീല (Blue)." },
+          { title: "ദ്വിതീയ വർണ്ണങ്ങൾ", text: "രണ്ട് പ്രാഥമിക വർണ്ണങ്ങൾ ചേർന്ന് ലഭിക്കുന്ന വർണ്ണങ്ങളാണ് ദ്വിതീയ വർണ്ണങ്ങൾ (Secondary colours)." },
+          { title: "ഉദാഹരണങ്ങൾ", text: "ചുവപ്പ് + പച്ച = മഞ്ഞ (Yellow)<br>ചുവപ്പ് + നീല = മജന്ത (Magenta)<br>നീല + പച്ച = സയൻ (Cyan)" },
+          { title: "ഉത്തരം", text: "ദ്വിതീയ വർണ്ണം (Secondary colour)" }
+        ],
+        answer: "ദ്വിതീയ വർണ്ണം"
+      },
+      {
+        id: 5,
+        topic: "പ്രാഥമിക & ദ്വിതീയ വർണ്ണങ്ങൾ",
+        preview: "മജന്തയുടെ പൂരക വർണ്ണം",
+        question: "2) മജന്തയുടെ പൂരക വർണ്ണം ഏത്?<br>a) നീല &nbsp; b) ചുവപ്പ് &nbsp; c) പച്ച &nbsp; d) സയൻ",
+        steps: [
+          { title: "പൂരക വർണ്ണം", text: "ഒരു ദ്വിതീയ വർണ്ണത്തോടൊപ്പം ചേർത്താൽ വെള്ള പ്രകാശം ലഭിക്കുന്ന പ്രാഥമിക വർണ്ണമാണ് ആ ദ്വിതീയ വർണ്ണത്തിന്റെ പൂരക വർണ്ണം." },
+          { title: "മജന്തയുടെ പൂരകം", text: "മജന്ത = ചുവപ്പ് + നീല. അതിനാൽ മജന്തയുടെ പൂരക വർണ്ണം പച്ചയാണ് (കാരണം മജന്ത + പച്ച = വെള്ള)." },
+          { title: "ഉത്തരം", text: "c) പച്ച" }
+        ],
+        answer: "c) പച്ച"
+      },
+      {
+        id: 6,
+        topic: "ദൃഷ്ടി സ്ഥിരത",
+        preview: "നൂറ്റൻസ് ക്ലബ് ഡിസ്ക് വെള്ള നിറമായി കാണുന്നത്",
+        question: "5) നൂറ്റൻസ് ക്ലബ് ഡിസ്ക് വേഗത്തിൽ കറക്കിയാൽ വെള്ള നിറമായി കാണുന്നു.<br>a) ഇതിന്റെ കാരണം ഏത് പ്രതിഭാസമാണ്?<br>b) ഈ പ്രതിഭാസവുമായി ബന്ധപ്പെട്ട് കൂടുതൽ ഉദാഹരണങ്ങൾ എഴുതുക.",
+        steps: [
+          { title: "പ്രതിഭാസം", text: "ദൃഷ്ടി സ്ഥിരത (Persistence of vision) ആണ് കാരണം." },
+          { title: "വിശദീകരണം", text: "ഒരു പ്രതിബിംബം നമ്മുടെ കണ്ണിന്റെ റെറ്റിനയിൽ ഏകദേശം 1/16 സെക്കൻഡ് സമയം തങ്ങിനിൽക്കും. ഈ പ്രതിഭാസത്തെ ദൃഷ്ടി സ്ഥിരത എന്ന് പറയുന്നു." },
+          { title: "നൂറ്റൻസ് ഡിസ്ക്", text: "വർണ്ണങ്ങൾ വേഗത്തിൽ കറങ്ങുമ്പോൾ ഓരോ വർണ്ണവും റെറ്റിനയിൽ തങ്ങിനിൽക്കുന്നതിനാൽ അവ ചേർന്ന് വെള്ള നിറമായി കാണപ്പെടുന്നു." },
+          { title: "മറ്റ് ഉദാഹരണങ്ങൾ", text: "1. സിനിമയിലെ ചലച്ചിത്രം തുടർച്ചയായി കാണപ്പെടുന്നത്.<br>2. മഴത്തുള്ളികൾ ധാരയായി കാണപ്പെടുന്നത്.<br>3. തീപ്പൊരി തീരക്കോലുകളിൽ വട്ടമായി കാണപ്പെടുന്നത്." }
+        ],
+        answer: "a) ദൃഷ്ടി സ്ഥിരത (Persistence of vision)<br>b) സിനിമ, മഴത്തുള്ളികൾ, തീപ്പൊരി മുതലായവ"
+      },
+      {
+        id: 7,
+        topic: "വസ്തുക്കളുടെ നിറം",
+        preview: "അതാര്യ വസ്തുക്കളുടെ നിറം",
+        question: "അതാര്യ വസ്തുക്കളുടെ നിറം എങ്ങനെ നിർണയിക്കപ്പെടുന്നു? പ്രാഥമിക വർണ്ണത്തിലുള്ള അതാര്യ വസ്തുവും ദ്വിതീയ വർണ്ണത്തിലുള്ള അതാര്യ വസ്തുവും വെള്ള പ്രകാശത്തിൽ എങ്ങനെ കാണപ്പെടും?",
+        steps: [
+          { title: "അതാര്യ വസ്തുക്കൾ", text: "അതാര്യ വസ്തുക്കൾ അവയുടെ നിറമുള്ള വർണ്ണത്തെ പ്രതിഫലിപ്പിക്കുകയും മറ്റ് വർണ്ണങ്ങളെ ആഗിരണം ചെയ്യുകയും ചെയ്യുന്നു." },
+          { title: "പ്രാഥമിക വർണ്ണം", text: "പ്രാഥമിക വർണ്ണത്തിലുള്ള അതാര്യ വസ്തു (ഉദാ: ചുവപ്പ്) അതിന്റെ വർണ്ണത്തെ മാത്രം പ്രതിഫലിപ്പിക്കുന്നു. അതിനാൽ വെള്ള പ്രകാശത്തിൽ അത് ചുവപ്പ് നിറത്തിൽ കാണപ്പെടും." },
+          { title: "ദ്വിതീയ വർണ്ണം", text: "ദ്വിതീയ വർണ്ണത്തിലുള്ള അതാര്യ വസ്തു അതിന്റെ വർണ്ണത്തെയും ഘടക പ്രാഥമിക വർണ്ണങ്ങളെയും പ്രതിഫലിപ്പിക്കുന്നു. ഉദാ: മഞ്ഞ വസ്തു മഞ്ഞ, ചുവപ്പ്, പച്ച എന്നിവ പ്രതിഫലിപ്പിക്കുന്നു." },
+          { title: "വെള്ള & കറുപ്പ്", text: "എല്ലാ വർണ്ണങ്ങളെയും പ്രതിഫലിപ്പിക്കുന്ന പ്രതലം വെള്ള നിറത്തിലും, എല്ലാ വർണ്ണങ്ങളെയും ആഗിരണം ചെയ്യുന്ന പ്രതലം കറുപ്പ് നിറത്തിലും കാണപ്പെടുന്നു." }
+        ],
+        answer: "പ്രതിഫലിപ്പിക്കുന്ന വർണ്ണം അനുസരിച്ച് നിറം നിർണയിക്കപ്പെടുന്നു."
+      },
+      {
+        id: 8,
+        topic: "പ്രകാശ വിസരണം",
+        preview: "ആകാശം നീല നിറത്തിൽ കാണപ്പെടുന്നത്",
+        question: "ആകാശം നീല നിറത്തിൽ കാണപ്പെടുന്നത് ഏത് പ്രകാശപ്രതിഭാസവുമായി ബന്ധപ്പെട്ടിരിക്കുന്നു? തരംഗദൈർഘ്യവുമായി വിസരണം എങ്ങനെ ബന്ധപ്പെട്ടിരിക്കുന്നു?",
+        steps: [
+          { title: "പ്രതിഭാസം", text: "പ്രകാശ വിസരണം (Scattering of light) ആണ് കാരണം." },
+          { title: "വിസരണവും തരംഗദൈർഘ്യവും", text: "തരംഗദൈർഘ്യം കുറഞ്ഞ വർണ്ണങ്ങൾ (വയലറ്റ്, നീല) കൂടുതൽ വിസരണത്തിന് വിധേയമാകുന്നു. തരംഗദൈർഘ്യം കൂടിയ വർണ്ണങ്ങൾ (ചുവപ്പ്) കുറഞ്ഞ വിസരണത്തിന് വിധേയമാകുന്നു." },
+          { title: "ആകാശം നീലയാകുന്നത്", text: "സൂര്യപ്രകാശത്തിലെ നീല വർണ്ണം അന്തരീക്ഷത്തിലെ കണികകളിൽ തട്ടി കൂടുതൽ വിസരണത്തിന് വിധേയമാകുന്നതിനാൽ ആകാശം നീല നിറത്തിൽ കാണപ്പെടുന്നു." },
+          { title: "സൂര്യോദയം/സൂര്യാസ്തമയം", text: "സൂര്യൻ ചക്രവാളത്തിനടുത്തായിരിക്കുമ്പോൾ പ്രകാശം കൂടുതൽ ദൂരം സഞ്ചരിക്കേണ്ടിവരുന്നു. നീല വിസരിച്ചുപോകുകയും ചുവപ്പ് മാത്രം നമ്മുടെ കണ്ണിലെത്തുകയും ചെയ്യുന്നതിനാൽ സൂര്യൻ ചുവപ്പ് നിറത്തിൽ കാണപ്പെടുന്നു." }
+        ],
+        answer: "പ്രകാശ വിസരണം. തരംഗദൈർഘ്യം കുറയുമ്പോൾ വിസരണം കൂടുന്നു."
+      },
+      {
+        id: 9,
+        topic: "ടിൻഡാൽ പ്രഭാവം",
+        preview: "മരത്തുകാലത്ത് ദിവസപ്രകാശം വ്യക്തമായി കാണുന്നത്",
+        question: "മരത്തുകാലത്ത് ഉയരമുള്ള ദിവിശോധകിമിലൂടെ കടന്നുവരുന്ന പ്രകാശം വ്യക്തമായി കാണാൻ കഴിയുന്നു. ഇത് ഏത് പ്രതിഭാസവുമായി ബന്ധപ്പെട്ടിരിക്കുന്നു? ഈ പ്രതിഭാസം മാധ്യമത്തിലെ കണികകളുടെ വലുപ്പവുമായി എങ്ങനെ ബന്ധപ്പെട്ടിരിക്കുന്നു?",
+        steps: [
+          { title: "ടിൻഡാൽ പ്രഭാവം", text: "ടിൻഡാൽ പ്രഭാവം (Tyndall effect) ആണ് ഇത്." },
+          { title: "വിശദീകരണം", text: "കൊളോയ്ഡൽ ലായനിയിലൂടെ പ്രകാശം കടന്നുപോകുമ്പോൾ കണികകൾ പ്രകാശിതമാകുകയും പ്രകാശപാത ദൃശ്യമാകുകയും ചെയ്യുന്നു. ഇതിനെ ടിൻഡാൽ പ്രഭാവം എന്ന് പറയുന്നു." },
+          { title: "കണികകളുടെ വലുപ്പം", text: "കണികകളുടെ വലുപ്പം പ്രകാശത്തിന്റെ തരംഗദൈർഘ്യത്തേക്കാൾ കൂടുതലായാൽ എല്ലാ വർണ്ണങ്ങളും ഒരുപോലെ വിസരിക്കപ്പെടുന്നു. മരത്തുകാലത്ത് വലിയ കണികകൾ ഉള്ളതിനാൽ പ്രകാശം വ്യക്തമായി കാണാൻ കഴിയുന്നു." }
+        ],
+        answer: "ടിൻഡാൽ പ്രഭാവം. കണികകളുടെ വലുപ്പം കൂടുമ്പോൾ വിസരണം വ്യക്തമാകുന്നു."
+      },
+      {
+        id: 10,
+        topic: "കണ്ണിന്റെ സമാഗ്രസാധ്യത",
+        preview: "നിയർ പോയിന്റ്",
+        question: "1) പ്രായപൂർത്തിയായ ആളിന്റെ നിയർ പോയിന്റ് എത്ര അകലത്തിലാണ്?",
+        steps: [
+          { title: "നിയർ പോയിന്റ്", text: "കണ്ണിന് വ്യക്തമായി കാണാൻ കഴിയുന്ന ഏറ്റവും അടുത്ത ബിന്ദുവാണ് നിയർ പോയിന്റ് (Near point)." },
+          { title: "സാധാരണ മൂല്യം", text: "സാധാരണ കണ്ണിന്റെ നിയർ പോയിന്റ് 25 cm ആണ്." },
+          { title: "ഉത്തരം", text: "25 cm" }
+        ],
+        answer: "25 cm"
+      },
+      {
+        id: 11,
+        topic: "ദൂരദൃഷ്ടി (Hypermetropia)",
+        preview: "ദൂരദൃഷ്ടി ഹൈകല്യം",
+        question: "ദൂരദൃഷ്ടി (Long-sightedness) ഉള്ള ഒരാൾ അനുഭവിക്കുന്ന ബുദ്ധിമുട്ടുകൾ എന്തൊക്കെയാണ്? ഇതിനു കാരണം എന്ത്? എങ്ങനെ പരിഹരിക്കാം?",
+        steps: [
+          { title: "ബുദ്ധിമുട്ടുകൾ", text: "അടുത്തുള്ള വസ്തുക്കൾ വ്യക്തമായി കാണാൻ ബുദ്ധിമുട്ട്. ദൂരെയുള്ള വസ്തുക്കൾ വ്യക്തമായി കാണാം." },
+          { title: "കാരണം", text: "1. ഐബോളിന്റെ നീളം കുറവായിരിക്കുക.<br>2. ലെൻസിന്റെ ഫോക്കസ് ദൂരം കൂടുതലായിരിക്കുക (കണ്ണിന്റെ കൺവർജിംഗ് പവർ കുറവ്)." },
+          { title: "പരിഹാരം", text: "കൺവെക്സ് ലെൻസ് (convex lens) ഉപയോഗിച്ച് പരിഹരിക്കാം. ഇത് പ്രകാശരശ്മികളെ കൂടുതൽ കൺവർജ് ചെയ്യാൻ സഹായിക്കുന്നു." }
+        ],
+        answer: "അടുത്തുള്ളവ വ്യക്തമായി കാണാൻ ബുദ്ധിമുട്ട്. കൺവെക്സ് ലെൻസ് ഉപയോഗിച്ച് പരിഹരിക്കാം."
+      },
+      {
+        id: 12,
+        topic: "ഹ്രസ്വദൃഷ്ടി (Myopia)",
+        preview: "ഹ്രസ്വദൃഷ്ടി ഹൈകല്യം",
+        question: "ഹ്രസ്വദൃഷ്ടി (Short-sightedness) ഉള്ള ഒരാളുടെ ദൂരദൃഷ്ടി ബുദ്ധിമുട്ടുകൾ എന്തൊക്കെ? കാരണവും പരിഹാരവും എഴുതുക.",
+        steps: [
+          { title: "ബുദ്ധിമുട്ടുകൾ", text: "ദൂരെയുള്ള വസ്തുക്കൾ വ്യക്തമായി കാണാൻ ബുദ്ധിമുട്ട്. അടുത്തുള്ള വസ്തുക്കൾ വ്യക്തമായി കാണാം." },
+          { title: "കാരണം", text: "1. ഐബോളിന്റെ നീളം കൂടുതലായിരിക്കുക.<br>2. ലെൻസിന്റെ ഫോക്കസ് ദൂരം കുറവായിരിക്കുക (കണ്ണിന്റെ കൺവർജിംഗ് പവർ കൂടുതൽ)." },
+          { title: "പരിഹാരം", text: "കോൺകേവ് ലെൻസ് (concave lens) ഉപയോഗിച്ച് പരിഹരിക്കാം. ഇത് പ്രകാശരശ്മികളെ ഡൈവർജ് ചെയ്യാൻ സഹായിക്കുന്നു." }
+        ],
+        answer: "ദൂരെയുള്ളവ വ്യക്തമായി കാണാൻ ബുദ്ധിമുട്ട്. കോൺകേവ് ലെൻസ് ഉപയോഗിച്ച് പരിഹരിക്കാം."
+      },
+      {
+        id: 13,
+        topic: "ലെൻസ് പവർ",
+        preview: "-2D ലെൻസ്",
+        question: "ഒരു ലെൻസിന്റെ കുറിപ്പടിയിൽ -2D എഴുതിയിരിക്കുന്നു.<br>a) ഈ വ്യതിയാനം സൂചിപ്പിക്കുന്നത് എന്താണ്?<br>b) ഈയാളുടെ കണ്ണിന്റെ ഏത് സ്ഥിതിയായിരിക്കും?<br>c) ഈ വ്യതിയാനം എങ്ങനെ പരിഹരിക്കാം?",
+        steps: [
+          { title: "a) വ്യതിയാനം", text: "-2D എന്നത് കോൺകേവ് ലെൻസിന്റെ പവറാണ്. നെഗറ്റീവ് പവർ കോൺകേവ് ലെൻസിനെയാണ് സൂചിപ്പിക്കുന്നത്." },
+          { title: "b) കണ്ണിന്റെ സ്ഥിതി", text: "ഹ്രസ്വദൃഷ്ടി (Myopia) ഉള്ള വ്യക്തിയാണ്. കാരണം ദൂരദൃഷ്ടി പരിഹരിക്കാൻ കോൺകേവ് ലെൻസ് ഉപയോഗിക്കുന്നു." },
+          { title: "c) പരിഹാരം", text: "കോൺകേവ് ലെൻസ് ഉപയോഗിച്ച് ഹ്രസ്വദൃഷ്ടി പരിഹരിക്കാം. ഫോക്കസ് ദൂരം = 1/P = 1/(-2) = -0.5 m = -50 cm." }
+        ],
+        answer: "a) കോൺകേവ് ലെൻസ് &nbsp; b) ഹ്രസ്വദൃഷ്ടി &nbsp; c) കോൺകേവ് ലെൻസ് ഉപയോഗിച്ച്"
+      },
+      {
+        id: 14,
+        topic: "പ്രകാശ മലിനീകരണം",
+        preview: "പ്രകാശ മലിനീകരണം",
+        question: "പ്രകാശ മലിനീകരണം എന്നാൽ എന്ത്? അതിന്റെ അനന്തരഫലങ്ങൾ എന്തൊക്കെ?",
+        steps: [
+          { title: "നിർവചനം", text: "അമിതമായ അളവിലും തീവ്രതയിലും കൃത്രിമ പ്രകാശം സൃഷ്ടിക്കപ്പെടുന്നതിനെ പ്രകാശ മലിനീകരണം (Light pollution) എന്ന് പറയുന്നു." },
+          { title: "അനന്തരഫലങ്ങൾ", text: "1. നക്ഷത്രങ്ങൾ കാണാൻ ബുദ്ധിമുട്ട്.<br>2. മൃഗങ്ങളുടെയും പക്ഷികളുടെയും ജീവിതചക്രത്തെ ബാധിക്കുന്നു.<br>3. മനുഷ്യരുടെ ഉറക്കത്തെ ബാധിക്കുന്നു.<br>4. ഊർജ്ജം പാഴാകുന്നു." }
+        ],
+        answer: "അമിത കൃത്രിമ പ്രകാശം. നക്ഷത്രങ്ങൾ കാണാൻ ബുദ്ധിമുട്ട്, ജീവജാലങ്ങളെ ബാധിക്കുന്നു."
+      },
+      {
+        id: 15,
+        topic: "വൈദ്യുതകാന്തിക സ്പെക്ട്രം",
+        preview: "തരംഗങ്ങളുടെ ക്രമം",
+        question: "a) വൈദ്യുതകാന്തിക സ്പെക്ട്രത്തിൽ അടങ്ങിയിരിക്കുന്ന തരംഗങ്ങളെ അവയുടെ തരംഗദൈർഘ്യത്തിന്റെ ആരോഹണക്രമത്തിൽ എഴുതുക.<br>b) ഇവയിൽ താപത്തിന് കാരണമായ വികിരണങ്ങൾ ഏത്?<br>c) ശരീരത്തിൽ വിറ്റമിൻ D ഉത്പാദിപ്പിക്കാൻ സഹായിക്കുന്ന വികിരണങ്ങൾ ഏത്?",
+        steps: [
+          { title: "a) ആരോഹണക്രമം (തരംഗദൈർഘ്യം കുറയുന്നത് മുതൽ കൂടുന്നത് വരെ)", text: "ഗാമാ കിരണം < X കിരണം < അൾട്രാവയലറ്റ് < ദൃശ്യപ്രകാശം < ഇൻഫ്രാറെഡ് < മൈക്രോവേവ് < റേഡിയോ തരംഗങ്ങൾ" },
+          { title: "b) താപത്തിന് കാരണം", text: "ഇൻഫ്രാറെഡ് വികിരണങ്ങൾ (Infrared radiation) ആണ് താപത്തിന് പ്രധാന കാരണം." },
+          { title: "c) വിറ്റമിൻ D", text: "അൾട്രാവയലറ്റ് വികിരണങ്ങൾ (Ultraviolet radiation) ആണ് ശരീരത്തിൽ വിറ്റമിൻ D ഉത്പാദിപ്പിക്കാൻ സഹായിക്കുന്നത്." }
+        ],
+        answer: "a) ഗാമാ → റേഡിയോ &nbsp; b) ഇൻഫ്രാറെഡ് &nbsp; c) അൾട്രാവയലറ്റ്"
+      }
+    ];
+
+    const qList = document.getElementById('q-list');
+    const content = document.getElementById('content');
+
+    // Render question list
+    questions.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'q-item';
+      div.innerHTML = `
+        <div class="q-topic">${q.topic}</div>
+        <div class="q-preview">${q.preview}</div>
+      `;
+      div.onclick = () => showQuestion(q, div);
+      qList.appendChild(div);
+    });
+
+    let currentStep = 0;
+    let currentQ = null;
+
+    function showQuestion(q, element) {
+      // Highlight active
+      document.querySelectorAll('.q-item').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+
+      currentQ = q;
+      currentStep = 0;
+
+      content.innerHTML = `
+        <div class="question-box">
+          <div class="q-topic">${q.topic} <span class="badge">Q${q.id}</span></div>
+          <h2 style="margin:10px 0;">${q.question}</h2>
+        </div>
+        <div class="steps" id="steps-container"></div>
+        <button class="btn" id="next-btn" onclick="revealNext()">അടുത്ത സ്റ്റെപ്പ് കാണുക</button>
+        <div id="final-answer" style="display:none;" class="final-answer"></div>
+      `;
+
+      revealNext();
+    }
+
+    function revealNext() {
+      if (!currentQ) return;
+      const container = document.getElementById('steps-container');
+      const btn = document.getElementById('next-btn');
+      const finalDiv = document.getElementById('final-answer');
+
+      if (currentStep < currentQ.steps.length) {
+        const step = currentQ.steps[currentStep];
+        const stepEl = document.createElement('div');
+        stepEl.className = 'step visible';
+        stepEl.innerHTML = `<h4>Step ${currentStep + 1}: ${step.title}</h4><p>${step.text}</p>`;
+        container.appendChild(stepEl);
+        currentStep++;
+
+        if (currentStep >= currentQ.steps.length) {
+          btn.textContent = 'അന്തിമ ഉത്തരം കാണുക';
+        }
+      } else {
+        finalDiv.innerHTML = `<strong>അന്തിമ ഉത്തരം:</strong><br>${currentQ.answer}`;
+        finalDiv.style.display = 'block';
+        btn.style.display = 'none';
+      }
+    }
+
+    // Make revealNext global
+    window.revealNext = revealNext;
+  </script>
+</body>
+</html>

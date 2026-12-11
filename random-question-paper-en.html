@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Question Paper | SMILE PHYSICS Class 10</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 30px 20px;
+      color: #222;
+    }
+    .paper {
+      max-width: 850px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px 50px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      border: 1px solid #ddd;
+    }
+    header {
+      text-align: center;
+      border-bottom: 3px double #333;
+      padding-bottom: 18px;
+      margin-bottom: 25px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.6rem; color: #1a237e; }
+    header p { margin: 4px 0; font-size: 0.95rem; color: #444; }
+    .info {
+      display: flex;
+      justify-content: space-between;
+      margin: 15px 0 25px;
+      font-size: 0.95rem;
+    }
+    .chapter-block {
+      margin-bottom: 22px;
+    }
+    .chapter-title {
+      background: #e3f2fd;
+      padding: 8px 14px;
+      border-left: 5px solid #1976d2;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+    .qn {
+      margin: 10px 0 14px 20px;
+      line-height: 1.55;
+      font-size: 1.02rem;
+    }
+    .qn strong { color: #1565c0; margin-right: 6px; }
+    .controls {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px dashed #ccc;
+    }
+    button {
+      background: #1a237e;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 0 8px;
+    }
+    button:hover { background: #303f9f; }
+    .print-btn { background: #2e7d32; }
+    .print-btn:hover { background: #1b5e20; }
+    @media print {
+      body { background: white; padding: 0; }
+      .controls { display: none; }
+      .paper { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper">
+    <header>
+      <h1>SMILE PHYSICS – Class 10</h1>
+      <p>Random Question Paper</p>
+      <p>Total Questions: 14 (2 from each chapter)</p>
+    </header>
+
+    <div class="info">
+      <div>Name: _______________________</div>
+      <div>Class: _______</div>
+      <div>Date: ______________</div>
+    </div>
+
+    <div id="paper-content"></div>
+
+    <div class="controls">
+      <button onclick="generatePaper()">Generate New Paper</button>
+      <button class="print-btn" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = {
+      1: [
+        "What is one oscillation?",
+        "Define frequency and time period. Write the relation between them.",
+        "What is amplitude?",
+        "How does the frequency and time period of a simple pendulum change with its length?",
+        "What is natural frequency?",
+        "What is resonance?",
+        "Differentiate between longitudinal and transverse waves.",
+        "A pendulum completes 20 oscillations in one minute. Find its frequency and time period."
+      ],
+      2: [
+        "Differentiate between convex and concave lenses.",
+        "Define optical centre, principal axis and focal point.",
+        "Describe the image formed by a convex lens when the object is placed beyond 2F.",
+        "What type of image is formed when the object is placed between F and the optical centre of a convex lens?",
+        "What is the nature of the image formed by a concave lens?",
+        "Write the lens formula.",
+        "What is magnification? Write its formula.",
+        "What are the signs of f, u and v for a convex lens?"
+      ],
+      3: [
+        "What is dispersion of light?",
+        "How is a rainbow formed?",
+        "What are the primary colours of light?",
+        "What is myopia? How is it corrected?",
+        "What is hypermetropia? How is it corrected?",
+        "Why does the sky appear blue?",
+        "What is persistence of vision?",
+        "What is the near point of a normal human eye?"
+      ],
+      4: [
+        "What did Hans Christian Oersted discover?",
+        "State Fleming's Left Hand Rule.",
+        "What is the principle of an electric motor?",
+        "State Fleming's Right Hand Rule.",
+        "What is the principle of an electric generator?",
+        "How can the magnetic field of a solenoid be increased?",
+        "Differentiate between AC and DC generators.",
+        "What is the function of the split ring in a DC motor?"
+      ],
+      5: [
+        "State Joule's law of heating. Write the formula H = I²Rt.",
+        "Write the formulas for electric power.",
+        "What is the commercial unit of electrical energy? How many joules is it equal to?",
+        "Name some appliances that work on the heating effect of electric current.",
+        "Why is nichrome used as a heating element?",
+        "A current of 2 A flows through a resistor of 10 Ω for 5 minutes. Calculate the heat produced.",
+        "Suggest some ways to reduce electrical energy consumption at home.",
+        "What is carbon footprint? Suggest ways to reduce it."
+      ],
+      6: [
+        "What is electromagnetic induction?",
+        "What are the factors that affect the magnitude of induced emf?",
+        "Differentiate between AC and DC.",
+        "Differentiate between AC and DC generators (parts and output).",
+        "What are the three types of power stations? Write the energy conversion in each.",
+        "What problems are faced during power transmission? Suggest remedies.",
+        "What is mutual induction?",
+        "Write the transformer equation.",
+        "What are the safety devices used in household wiring?"
+      ],
+      7: [
+        "What are simple machines? What is their main function?",
+        "What is mechanical advantage? Write its formula. Does it have a unit?",
+        "State the principle of lever.",
+        "Classify levers into three classes with examples and characteristics.",
+        "Differentiate between fixed pulley and movable pulley.",
+        "How is the mechanical advantage of a wheel and axle calculated?",
+        "How is the mechanical advantage of an inclined plane calculated?",
+        "Name the six types of simple machines."
+      ]
+    };
+
+    const chapterNames = {
+      1: "Chapter 1: Sound Waves",
+      2: "Chapter 2: Lenses",
+      3: "Chapter 3: Vision and the World of Colours",
+      4: "Chapter 4: Magnetic Effect of Electric Current",
+      5: "Chapter 5: Heating Effect of Electric Current",
+      6: "Chapter 6: Electromagnetic Induction in Daily Life",
+      7: "Chapter 7: Mechanical Advantage in Practice"
+    };
+
+    function getRandomQuestions(arr, count) {
+      const shuffled = [...arr].sort(() => 0.5 - Math.random());
+      return shuffled.slice(0, count);
+    }
+
+    function generatePaper() {
+      const container = document.getElementById('paper-content');
+      container.innerHTML = '';
+      let qnNumber = 1;
+
+      for (let ch = 1; ch <= 7; ch++) {
+        const selected = getRandomQuestions(questions[ch], 2);
+        const block = document.createElement('div');
+        block.className = 'chapter-block';
+        block.innerHTML = `<div class="chapter-title">${chapterNames[ch]}</div>`;
+        
+        selected.forEach(q => {
+          const qnDiv = document.createElement('div');
+          qnDiv.className = 'qn';
+          qnDiv.innerHTML = `<strong>${qnNumber}.</strong> ${q}`;
+          block.appendChild(qnDiv);
+          qnNumber++;
+        });
+
+        container.appendChild(block);
+      }
+    }
+
+    // Generate on load
+    generatePaper();
+  </script>
+</body>
+</html>

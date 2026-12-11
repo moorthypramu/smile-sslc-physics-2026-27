@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 4: വൈദ്യുതിയുടെ കാന്തിക ഫലം - Interactive Question Bank</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Malayalam', Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      margin: 0;
+      padding: 20px;
+      color: #333;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      overflow: hidden;
+    }
+    header {
+      background: #0d47a1;
+      color: white;
+      padding: 28px 40px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    .main { display: flex; min-height: 620px; }
+    .sidebar {
+      width: 360px;
+      background: #f5f7fa;
+      border-right: 1px solid #e0e0e0;
+      overflow-y: auto;
+      max-height: 82vh;
+    }
+    .sidebar h2 {
+      padding: 18px 20px;
+      margin: 0;
+      background: #e3f2fd;
+      color: #0d47a1;
+      font-size: 1.05rem;
+    }
+    .q-item {
+      padding: 14px 18px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .q-item:hover { background: #e8f5e9; }
+    .q-item.active { background: #c8e6c9; border-left: 4px solid #43a047; }
+    .q-topic { font-size: 0.72rem; color: #555; font-weight: 700; letter-spacing: 0.5px; }
+    .q-preview { font-size: 0.88rem; margin-top: 3px; color: #222; }
+    .content { flex: 1; padding: 28px 36px; overflow-y: auto; max-height: 82vh; }
+    .placeholder { text-align: center; color: #888; padding: 120px 20px; }
+    .question-box {
+      background: #fff8e1;
+      padding: 18px 22px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      border-left: 5px solid #ffb300;
+    }
+    .steps { margin-top: 18px; }
+    .step {
+      background: #fafafa;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border-left: 4px solid #1976d2;
+      display: none;
+    }
+    .step.visible { display: block; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .step h4 { margin: 0 0 6px; color: #1565c0; font-size: 1rem; }
+    .final-answer {
+      background: #e8f5e9;
+      padding: 18px 22px;
+      border-radius: 12px;
+      margin-top: 18px;
+      border-left: 5px solid #43a047;
+      font-size: 1.05rem;
+    }
+    .btn {
+      background: #0d47a1;
+      color: white;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      margin-top: 12px;
+    }
+    .btn:hover { background: #1565c0; }
+    .badge {
+      background: #e53935;
+      color: white;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      margin-left: 6px;
+    }
+    footer {
+      text-align: center;
+      padding: 12px;
+      background: #f5f5f5;
+      color: #666;
+      font-size: 0.82rem;
+    }
+    @media (max-width: 768px) {
+      .main { flex-direction: column; }
+      .sidebar { width: 100%; max-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chapter 4: വൈദ്യുതിയുടെ കാന്തിക ഫലം</h1>
+      <p>SMILE PHYSICS 2026-27 | Interactive Question Bank with Step-by-Step Answers</p>
+    </header>
+    <div class="main">
+      <div class="sidebar">
+        <h2>ചോദ്യങ്ങൾ തിരഞ്ഞെടുക്കുക</h2>
+        <div id="q-list"></div>
+      </div>
+      <div class="content" id="content">
+        <div class="placeholder">
+          <h2>ഇടതുവശത്തുനിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</h2>
+          <p>Step-by-step ഉത്തരം കാണാൻ ക്ലിക്ക് ചെയ്യുക</p>
+        </div>
+      </div>
+    </div>
+    <footer>
+      Based on Kerala SCERT Class 10 Physics - Chapter 4 | For educational purposes only
+    </footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 1,
+        topic: "കാന്തിക മണ്ഡലം",
+        preview: "വൈദ്യുത വാഹിയായ ചാലകത്തിന് ചുറ്റും കാന്തിക മണ്ഡലം",
+        question: "1. വൈദ്യുത വാഹിയായ ചാലകത്തിന് ചുറ്റും കാന്തിക മണ്ഡലം ഉണ്ടാകുന്നതിന്റെ കാരണം എന്ത്? ഇത് കണ്ടെത്തിയത് ആരാണ്?",
+        steps: [
+          { title: "കാരണം", text: "ചാലകത്തിലൂടെ വൈദ്യുതി പ്രവഹിക്കുമ്പോൾ ഇലക്ട്രോണുകളുടെ ചലനം കാരണം ചാലകത്തിന് ചുറ്റും കാന്തിക മണ്ഡലം ഉണ്ടാകുന്നു. വൈദ്യുത പ്രവാഹം നിലച്ചാൽ കാന്തിക മണ്ഡലവും അപ്രത്യക്ഷമാകുന്നു." },
+          { title: "കണ്ടെത്തിയത്", text: "ഹാൻസ് ക്രിസ്റ്റ്യൻ ഓർസ്റ്റഡ് (Hans Christian Oersted) ആണ് വൈദ്യുതി കടന്നുപോകുന്ന ചാലകത്തിന് ചുറ്റും കാന്തിക മണ്ഡലം ഉണ്ടാകുന്നതായി കണ്ടെത്തിയത്." },
+          { title: "ഉത്തരം", text: "ഇലക്ട്രോണുകളുടെ ചലനം. ഓർസ്റ്റഡ് കണ്ടെത്തി." }
+        ],
+        answer: "ഇലക്ട്രോണുകളുടെ ചലനം മൂലം. ഓർസ്റ്റഡ്."
+      },
+      {
+        id: 2,
+        topic: "വലതു കൈ പെരുവിരൽ നിയമം",
+        preview: "കാന്തിക മണ്ഡലത്തിന്റെ ദിശ കണ്ടെത്താൻ",
+        question: "2. ജ്ഞാന ചാലകത്തിനു ചുറ്റുമുള്ള കാന്തിക മണ്ഡലത്തിന്റെ ദിശ കണ്ടെത്താൻ സഹായിക്കുന്ന നിയമം എന്ത്?",
+        steps: [
+          { title: "നിയമം", text: "വലതു കൈ പെരുവിരൽ നിയമം (Right Hand Thumb Rule) ആണ്." },
+          { title: "എങ്ങനെ ഉപയോഗിക്കാം", text: "വലതു കൈയ്യുടെ പെരുവിരൽ വൈദ്യുത പ്രവാഹ ദിശയിൽ വരത്തക്കവിധം ചാലകത്തെ പിടിക്കുക. മറ്റ് വിരലുകൾ ചുറ്റിയിരിക്കുന്ന ദിശയിൽ ആണ് കാന്തിക മണ്ഡലം." },
+          { title: "ഉത്തരം", text: "വലതു കൈ പെരുവിരൽ നിയമം" }
+        ],
+        answer: "വലതു കൈ പെരുവിരൽ നിയമം (Right Hand Thumb Rule)"
+      },
+      {
+        id: 3,
+        topic: "ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമം",
+        preview: "ചാലകത്തിൽ അനുഭവപ്പെടുന്ന ബലത്തിന്റെ ദിശ",
+        question: "5. കാന്തിക മണ്ഡലത്തിലെ വൈദ്യുതവാഹിയായ ചാലകത്തിന്റെ ബല ദിശയെ സൂചിപ്പിക്കുന്ന ഏകകം ഏത്? ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമത്തിൽ കാന്തിക മണ്ഡലത്തിന്റെ ദിശ സൂചിപ്പിക്കുന്നത് ഏത് വിരലാണ്?",
+        steps: [
+          { title: "നിയമം", text: "ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമം (Fleming's Left Hand Rule) ആണ് ബലത്തിന്റെ ദിശ കണ്ടെത്താൻ ഉപയോഗിക്കുന്നത്." },
+          { title: "വിരലുകളുടെ ധർമ്മം", text: "ഇടതു കൈയ്യുടെ വിരലുകൾ പരസ്പരം ലംബമായി പിടിക്കുക:<br>• ചൂണ്ടുവിരൽ (Fore finger) → കാന്തിക മണ്ഡല ദിശ (B)<br>• നടുവിരൽ (Middle finger) → വൈദ്യുത പ്രവാഹ ദിശ (I)<br>• പെരുവിരൽ (Thumb) → ബലത്തിന്റെ ദിശ (F)" },
+          { title: "ഉത്തരം", text: "ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമം. കാന്തിക മണ്ഡല ദിശ → ചൂണ്ടുവിരൽ." }
+        ],
+        answer: "ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമം. ചൂണ്ടുവിരൽ."
+      },
+      {
+        id: 4,
+        topic: "ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമം",
+        preview: "ശരിയായ പ്രസ്താവന",
+        question: "12. ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമവുമായി ബന്ധപ്പെട്ട ശരിയായ പ്രസ്താവന തിരഞ്ഞെടുക്കുക.<br>a) പെരുവിരൽ ചാലകത്തിന്റെ ചലന ദിശയെ സൂചിപ്പിക്കുന്നു.<br>b) ചൂണ്ടുവിരൽ വൈദ്യുത പ്രവാഹ ദിശയെ സൂചിപ്പിക്കുന്നു.<br>c) നടുവിരൽ കാന്തിക മണ്ഡലത്തിന്റെ ദിശയെ സൂചിപ്പിക്കുന്നു.",
+        steps: [
+          { title: "ശരിയായ ക്രമം", text: "ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമം:<br>• ചൂണ്ടുവിരൽ → കാന്തിക മണ്ഡല ദിശ<br>• നടുവിരൽ → വൈദ്യുത പ്രവാഹ ദിശ<br>• പെരുവിരൽ → ബലം / ചലന ദിശ" },
+          { title: "വിശകലനം", text: "a) ശരി (പെരുവിരൽ ബല ദിശ)<br>b) തെറ്റ് (ചൂണ്ടുവിരൽ കാന്തിക മണ്ഡല ദിശയാണ്)<br>c) തെറ്റ് (നടുവിരൽ വൈദ്യുത പ്രവാഹ ദിശയാണ്)" },
+          { title: "ഉത്തരം", text: "a മാത്രം ശരി" }
+        ],
+        answer: "a"
+      },
+      {
+        id: 5,
+        topic: "വൈദ്യുത മോട്ടോർ",
+        preview: "വൈദ്യുതോർജ്ജത്തെ യാന്ത്രികോർജ്ജമാക്കി മാറ്റുന്നത്",
+        question: "11. മോട്ടോർ തത്വത്തിന്റെ അടിസ്ഥാനത്തിൽ വൈദ്യുതോർജ്ജത്തെ യാന്ത്രികോർജ്ജമാക്കി മാറ്റുന്ന ഉപകരണം എന്ത്? പ്രവർത്തന തത്വം എഴുതുക.",
+        steps: [
+          { title: "ഉപകരണം", text: "വൈദ്യുത മോട്ടോർ (Electric Motor) ആണ്." },
+          { title: "തത്വം", text: "കാന്തിക മണ്ഡലത്തിൽ വൈദ്യുത വാഹിയായ ചാലകം സ്ഥിതി ചെയ്യുമ്പോൾ അതിൽ ബലം അനുഭവപ്പെടുന്നു. ഈ ബലം ചാലകത്തെ ചലിപ്പിക്കുന്നു (ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമം)." },
+          { title: "പ്രധാന ഭാഗങ്ങൾ", text: "സ്ഥിര കാന്തം, ആർമേച്ചർ, സ്പ്ലിറ്റ് റിംഗ് (കമ്യൂട്ടേറ്റർ), ബ്രഷുകൾ, ബാറ്ററി." },
+          { title: "ഉത്തരം", text: "വൈദ്യുത മോട്ടോർ. കാന്തിക മണ്ഡലത്തിൽ വൈദ്യുതവാഹി ചാലകത്തിൽ ബലം." }
+        ],
+        answer: "വൈദ്യുത മോട്ടോർ (Electric Motor)"
+      },
+      {
+        id: 6,
+        topic: "വൈദ്യുത മോട്ടോർ",
+        preview: "സി.സി. മോട്ടോറിലെ ആർമേച്ചർ തുടർച്ചയായി ഒരു ദിശയിൽ കറങ്ങാൻ",
+        question: "9. സി.സി. മോട്ടോറിലെ ആർമേച്ചർ തുടർച്ചയായി ഒരു ദിശയിൽ കറങ്ങാൻ സഹായിക്കുന്ന സംവിധാനം എന്ത്?",
+        steps: [
+          { title: "സംവിധാനം", text: "സ്പ്ലിറ്റ് റിംഗ് കമ്യൂട്ടേറ്റർ (Split ring commutator) ആണ്." },
+          { title: "ധർമ്മം", text: "ആർമേച്ചർ കോയിലിലെ വൈദ്യുത പ്രവാഹ ദിശ ഓരോ അർദ്ധചക്രത്തിലും മാറ്റുന്നു. അതിനാൽ ബലത്തിന്റെ ദിശയും മാറുകയും ആർമേച്ചർ തുടർച്ചയായി ഒരേ ദിശയിൽ കറങ്ങുകയും ചെയ്യുന്നു." },
+          { title: "ഉത്തരം", text: "സ്പ്ലിറ്റ് റിംഗ് കമ്യൂട്ടേറ്റർ" }
+        ],
+        answer: "സ്പ്ലിറ്റ് റിംഗ് കമ്യൂട്ടേറ്റർ (Split ring commutator)"
+      },
+      {
+        id: 7,
+        topic: "ചലിക്കും കോയിൽ ലൗഡ് സ്പീക്കർ",
+        preview: "പ്രവർത്തന തത്വം",
+        question: "10 / 13. ചലിക്കും കോയിൽ ലൗഡ് സ്പീക്കറിന്റെ പ്രവർത്തന തത്വം എഴുതുക. പ്രധാന ഭാഗങ്ങൾ ഏതെല്ലാം?",
+        steps: [
+          { title: "തത്വം", text: "വൈദ്യുതി കടന്നുപോകുന്ന കോയിൽ കാന്തിക മണ്ഡലത്തിൽ സ്ഥിതി ചെയ്യുമ്പോൾ അതിൽ ബലം അനുഭവപ്പെടുന്നു. ഈ ബലം കോയിലിനെ ചലിപ്പിക്കുകയും അതോട് ബന്ധിപ്പിച്ചിരിക്കുന്ന ഡയഫ്രം ശബ്ദം ഉത്പാദിപ്പിക്കുകയും ചെയ്യുന്നു." },
+          { title: "പ്രധാന ഭാഗങ്ങൾ", text: "1. സ്ഥിര കാന്തം<br>2. കോയിൽ (Voice coil)<br>3. ഡയഫ്രം (Cone)<br>4. സ്പ്രിംഗ്" },
+          { title: "ഉത്തരം", text: "കാന്തിക മണ്ഡലത്തിൽ വൈദ്യുതവാഹി കോയിലിൽ ബലം അനുഭവപ്പെടുന്നു." }
+        ],
+        answer: "കാന്തിക മണ്ഡലത്തിൽ വൈദ്യുതവാഹി കോയിൽ ചലിക്കുന്നു."
+      },
+      {
+        id: 8,
+        topic: "ബാർ കാന്തം vs വൈദ്യുതകാന്തം",
+        preview: "വ്യത്യാസങ്ങൾ",
+        question: "18. ബാർ കാന്തവും വൈദ്യുതകാന്തവും തമ്മിലുള്ള വ്യത്യാസങ്ങൾ എഴുതുക.",
+        steps: [
+          { title: "വ്യത്യാസങ്ങൾ", text: "<strong>ബാർ കാന്തം:</strong><br>• കാന്തികശക്തി സ്ഥിരമാണ്<br>• കാന്തികശക്തി മാറ്റാൻ കഴിയില്ല<br>• ധ്രുവങ്ങൾ മാറ്റാൻ കഴിയില്ല<br><br><strong>വൈദ്യുതകാന്തം:</strong><br>• കാന്തികശക്തി താൽക്കാലികമാണ്<br>• കാന്തികശക്തി വർദ്ധിപ്പിക്കാനും കുറയ്ക്കാനും കഴിയും<br>• ധ്രുവങ്ങൾ മാറ്റാൻ കഴിയും (വൈദ്യുത പ്രവാഹ ദിശ മാറ്റിയാൽ)" },
+          { title: "ഉത്തരം", text: "ബാർ കാന്തം സ്ഥിരം, വൈദ്യുതകാന്തം താൽക്കാലികവും നിയന്ത്രിക്കാവുന്നതും." }
+        ],
+        answer: "ബാർ കാന്തം: സ്ഥിരം | വൈദ്യുതകാന്തം: താൽക്കാലികം, നിയന്ത്രിക്കാവുന്നത്"
+      },
+      {
+        id: 9,
+        topic: "വൈദ്യുതകാന്ത പ്രേരണം",
+        preview: "ചാലകം കാന്തിക മണ്ഡലത്തിൽ ചലിക്കുമ്പോൾ",
+        question: "16. സ്വതന്ത്രമായി ചലിക്കുന്ന AB എന്ന ചാലകം ഒരു കാന്തിക മണ്ഡലത്തിന്റെ സ്ഥിതി ചെയ്യുന്നു.<br>a) ചാലകത്തിലൂടെ വൈദ്യുതി പ്രവഹിക്കുമ്പോൾ എന്ത് സംഭവിക്കുന്നു?<br>b) ഇതിന് കാരണം എന്താണ്?",
+        steps: [
+          { title: "a) സംഭവിക്കുന്നത്", text: "ചാലകത്തിൽ ഒരു ബലം അനുഭവപ്പെടുകയും ചാലകം ചലിക്കുകയും ചെയ്യുന്നു." },
+          { title: "b) കാരണം", text: "കാന്തിക മണ്ഡലത്തിൽ വൈദ്യുത വാഹിയായ ചാലകം സ്ഥിതി ചെയ്യുമ്പോൾ അതിൽ ബലം അനുഭവപ്പെടുന്നു (മോട്ടോർ തത്വം / ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമം)." },
+          { title: "ഉത്തരം", text: "a) ബലം അനുഭവപ്പെടുന്നു, ചലിക്കുന്നു &nbsp; b) മോട്ടോർ തത്വം" }
+        ],
+        answer: "ബലം അനുഭവപ്പെടുന്നു. മോട്ടോർ തത്വം."
+      },
+      {
+        id: 10,
+        topic: "വൈദ്യുതകാന്ത പ്രേരണം",
+        preview: "ജനറേറ്റർ തത്വം",
+        question: "വൈദ്യുതകാന്ത പ്രേരണം എന്താണ്? ഫ്ലെമിങ്ങിന്റെ വലതു കൈ നിയമം എന്തിന് ഉപയോഗിക്കുന്നു?",
+        steps: [
+          { title: "വൈദ്യുതകാന്ത പ്രേരണം", text: "കാന്തിക മണ്ഡലത്തിൽ ചാലകം ചലിക്കുമ്പോൾ അതിൽ വൈദ്യുതി പ്രേരണം ചെയ്യപ്പെടുന്ന പ്രതിഭാസമാണ് വൈദ്യുതകാന്ത പ്രേരണം (Electromagnetic Induction). മൈക്കൽ ഫാരഡെ കണ്ടെത്തി." },
+          { title: "ഫ്ലെമിങ്ങിന്റെ വലതു കൈ നിയമം", text: "പ്രേരിത വൈദ്യുത പ്രവാഹ ദിശ കണ്ടെത്താൻ ഫ്ലെമിങ്ങിന്റെ വലതു കൈ നിയമം ഉപയോഗിക്കുന്നു.<br>• ചൂണ്ടുവിരൽ → കാന്തിക മണ്ഡല ദിശ<br>• പെരുവിരൽ → ചലന ദിശ<br>• നടുവിരൽ → പ്രേരിത പ്രവാഹ ദിശ" },
+          { title: "ഉത്തരം", text: "കാന്തിക മണ്ഡലത്തിൽ ചാലകം ചലിക്കുമ്പോൾ വൈദ്യുതി പ്രേരണം. വലതു കൈ നിയമം പ്രവാഹ ദിശയ്ക്ക്." }
+        ],
+        answer: "Electromagnetic Induction. Fleming's Right Hand Rule for induced current direction."
+      },
+      {
+        id: 11,
+        topic: "വൈദ്യുത ജനറേറ്റർ",
+        preview: "യാന്ത്രികോർജ്ജത്തെ വൈദ്യുതോർജ്ജമാക്കി മാറ്റുന്നത്",
+        question: "വൈദ്യുത ജനറേറ്ററിന്റെ പ്രവർത്തന തത്വം എഴുതുക.",
+        steps: [
+          { title: "തത്വം", text: "വൈദ്യുതകാന്ത പ്രേരണ തത്വത്തിന്റെ അടിസ്ഥാനത്തിൽ പ്രവർത്തിക്കുന്നു. കാന്തിക മണ്ഡലത്തിൽ കോയിൽ കറക്കുമ്പോൾ അതിൽ വൈദ്യുതി പ്രേരണം ചെയ്യപ്പെടുന്നു." },
+          { title: "പ്രധാന ഭാഗങ്ങൾ", text: "സ്ഥിര കാന്തം, ആർമേച്ചർ കോയിൽ, സ്ലിപ്പ് റിംഗുകൾ, ബ്രഷുകൾ." },
+          { title: "ഉത്തരം", text: "വൈദ്യുതകാന്ത പ്രേരണ തത്വം." }
+        ],
+        answer: "വൈദ്യുതകാന്ത പ്രേരണം (Electromagnetic Induction)"
+      },
+      {
+        id: 12,
+        topic: "മിക്സിംഗ് കോയിൽ",
+        preview: "ലഘു നീതിക്കിനിൽ വയ്യമന്തിന്റെ ധർമ്മം",
+        question: "19. ഒരു മിക്സിംഗ് കോയിലിൽ ലഘു നീതിക്കിനിൽ വയ്യമന്തിന്റെ ധർമ്മമാണ്?<br>a) ശബ്ദ നിലവാരം വർദ്ധിപ്പിക്കുന്നതിന്<br>b) യാന്ത്രികോർജ്ജത്തെ ശബ്ദോർജ്ജമാക്കി മാറ്റുന്നതിന്<br>c) ഉയർന്ന ആവൃത്തിയിലുള്ള ശബ്ദ നിലവാരം ബന്ധിപ്പിക്കുന്നതിന്<br>d) കാന്തിക മണ്ഡലത്തിന്റെ ശക്തി വർദ്ധിപ്പിക്കുന്നതിന്",
+        steps: [
+          { title: "മിക്സിംഗ് കോയിൽ", text: "മിക്സിംഗ് കോയിൽ (Moving coil loudspeaker / microphone related) ൽ ലഘു നീതിക്കിനിൽ വയ്യമൻ (light coil) ഉപയോഗിക്കുന്നു." },
+          { title: "ധർമ്മം", text: "യാന്ത്രിക കമ്പനങ്ങളെ (ശബ്ദം) വൈദ്യുത സിഗ്നലുകളാക്കി മാറ്റുന്നതിനോ അല്ലെങ്കിൽ വൈദ്യുത സിഗ്നലുകളെ യാന്ത്രിക കമ്പനങ്ങളാക്കി മാറ്റുന്നതിനോ ആണ്." },
+          { title: "ഉത്തരം", text: "b) യാന്ത്രികോർജ്ജത്തെ ശബ്ദോർജ്ജമാക്കി മാറ്റുന്നതിന് (ലൗഡ് സ്പീക്കറിൽ)" }
+        ],
+        answer: "b"
+      },
+      {
+        id: 13,
+        topic: "വലതു കൈ പെരുവിരൽ നിയമം",
+        preview: "സോളിനോയിഡ്",
+        question: "4. സോളിനോയിഡിലൂടെയുള്ള വൈദ്യുത പ്രവാഹം തീരുന്ന കൂടുതലായി കാരണം........ (കൂടുന്നു, കുറയുന്നു, മാറ്റമില്ല)",
+        steps: [
+          { title: "സോളിനോയിഡ്", text: "സോളിനോയിഡ് എന്നത് ഒരു ചാലകത്തെ നിരവധി തവണ ചുറ്റിയ കോയിലാണ്. അതിലൂടെ വൈദ്യുതി പ്രവഹിക്കുമ്പോൾ ബാർ കാന്തം പോലെ പ്രവർത്തിക്കുന്നു." },
+          { title: "കാന്തിക മണ്ഡലം", text: "വൈദ്യുത പ്രവാഹം കൂടുമ്പോൾ കാന്തിക മണ്ഡല ശക്തിയും കൂടുന്നു. പ്രവാഹം നിലച്ചാൽ കാന്തിക മണ്ഡലവും അപ്രത്യക്ഷമാകുന്നു." },
+          { title: "ഉത്തരം", text: "കൂടുന്നു" }
+        ],
+        answer: "കൂടുന്നു"
+      },
+      {
+        id: 14,
+        topic: "യൂണിറ്റ് ടെസ്റ്റ്",
+        preview: "ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമം",
+        question: "Unit Test Q1: ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമവുമായി ബന്ധപ്പെട്ട ശരിയായ പ്രസ്താവന തിരഞ്ഞെടുക്കുക.<br>a) പെരുവിരൽ ചാലകത്തിന്റെ ചലന ദിശയെ സൂചിപ്പിക്കുന്നു.<br>b) ചൂണ്ടുവിരൽ വൈദ്യുത പ്രവാഹ ദിശയെ സൂചിപ്പിക്കുന്നു.<br>c) നടുവിരൽ കാന്തിക മണ്ഡലത്തിന്റെ ദിശയെ സൂചിപ്പിക്കുന്നു.",
+        steps: [
+          { title: "ശരിയായ ക്രമം", text: "ഫ്ലെമിങ്ങിന്റെ ഇടതു കൈ നിയമം:<br>ചൂണ്ടുവിരൽ = കാന്തിക മണ്ഡല ദിശ<br>നടുവിരൽ = വൈദ്യുത പ്രവാഹ ദിശ<br>പെരുവിരൽ = ബലം / ചലന ദിശ" },
+          { title: "ഉത്തരം", text: "a മാത്രം ശരിയാണ്." }
+        ],
+        answer: "a"
+      }
+    ];
+
+    const qList = document.getElementById('q-list');
+    const content = document.getElementById('content');
+
+    questions.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'q-item';
+      div.innerHTML = `<div class="q-topic">${q.topic}</div><div class="q-preview">${q.preview}</div>`;
+      div.onclick = () => showQuestion(q, div);
+      qList.appendChild(div);
+    });
+
+    let currentStep = 0;
+    let currentQ = null;
+
+    function showQuestion(q, element) {
+      document.querySelectorAll('.q-item').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+
+      currentQ = q;
+      currentStep = 0;
+
+      content.innerHTML = `
+        <div class="question-box">
+          <div class="q-topic">${q.topic} <span class="badge">Q${q.id}</span></div>
+          <h2 style="margin:10px 0; font-size:1.15rem; line-height:1.5;">${q.question}</h2>
+        </div>
+        <div class="steps" id="steps-container"></div>
+        <button class="btn" id="next-btn" onclick="revealNext()">അടുത്ത സ്റ്റെപ്പ് കാണുക</button>
+        <div id="final-answer" style="display:none;" class="final-answer"></div>
+      `;
+      revealNext();
+    }
+
+    function revealNext() {
+      if (!currentQ) return;
+      const container = document.getElementById('steps-container');
+      const btn = document.getElementById('next-btn');
+      const finalDiv = document.getElementById('final-answer');
+
+      if (currentStep < currentQ.steps.length) {
+        const step = currentQ.steps[currentStep];
+        const stepEl = document.createElement('div');
+        stepEl.className = 'step visible';
+        stepEl.innerHTML = `<h4>Step ${currentStep + 1}: ${step.title}</h4><p>${step.text}</p>`;
+        container.appendChild(stepEl);
+        currentStep++;
+        if (currentStep >= currentQ.steps.length) btn.textContent = 'അന്തിമ ഉത്തരം കാണുക';
+      } else {
+        finalDiv.innerHTML = `<strong>അന്തിമ ഉത്തരം:</strong><br>${currentQ.answer}`;
+        finalDiv.style.display = 'block';
+        btn.style.display = 'none';
+      }
+    }
+    window.revealNext = revealNext;
+  </script>
+</body>
+</html>

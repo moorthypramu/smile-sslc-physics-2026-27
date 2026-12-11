@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7: യാന്ത്രികലാഭം പ്രയോഗത്തിൽ | Question Bank</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Malayalam', Arial, sans-serif;
+      background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+      margin: 0; padding: 20px; color: #333; min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden; }
+    header { background: #00695c; color: white; padding: 28px 40px; text-align: center; }
+    header h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    header p { margin: 0; opacity: 0.9; }
+    .main { display: flex; min-height: 620px; }
+    .sidebar { width: 360px; background: #f8f9fa; border-right: 1px solid #e0e0e0; overflow-y: auto; max-height: 82vh; }
+    .sidebar h2 { padding: 18px 20px; margin: 0; background: #e0f2f1; color: #00695c; font-size: 1.05rem; }
+    .q-item { padding: 14px 18px; border-bottom: 1px solid #eee; cursor: pointer; transition: 0.2s; }
+    .q-item:hover { background: #e8f5e9; }
+    .q-item.active { background: #c8e6c9; border-left: 4px solid #43a047; }
+    .q-topic { font-size: 0.72rem; color: #555; font-weight: 700; }
+    .q-preview { font-size: 0.88rem; margin-top: 3px; }
+    .content { flex: 1; padding: 28px 36px; overflow-y: auto; max-height: 82vh; }
+    .placeholder { text-align: center; color: #888; padding: 120px 20px; }
+    .question-box { background: #e0f7fa; padding: 18px 22px; border-radius: 12px; margin-bottom: 22px; border-left: 5px solid #00acc1; }
+    .step { background: #fafafa; padding: 14px 18px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid #00897b; display: none; }
+    .step.visible { display: block; animation: fadeIn 0.35s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .step h4 { margin: 0 0 6px; color: #00695c; }
+    .final-answer { background: #e8f5e9; padding: 18px 22px; border-radius: 12px; margin-top: 18px; border-left: 5px solid #43a047; font-size: 1.05rem; }
+    .btn { background: #00695c; color: white; border: none; padding: 11px 22px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; margin-top: 12px; }
+    .btn:hover { background: #004d40; }
+    .badge { background: #e53935; color: white; padding: 2px 7px; border-radius: 10px; font-size: 0.7rem; margin-left: 6px; }
+    footer { text-align: center; padding: 12px; background: #f5f5f5; color: #666; font-size: 0.82rem; }
+    @media (max-width: 768px) { .main { flex-direction: column; } .sidebar { width: 100%; max-height: 280px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chapter 7: യാന്ത്രികലാഭം പ്രയോഗത്തിൽ</h1>
+      <p>SMILE PHYSICS 2026-27 | Interactive Question Bank with Step-by-Step Answers</p>
+    </header>
+    <div class="main">
+      <div class="sidebar">
+        <h2>ചോദ്യങ്ങൾ തിരഞ്ഞെടുക്കുക</h2>
+        <div id="q-list"></div>
+      </div>
+      <div class="content" id="content">
+        <div class="placeholder">
+          <h2>ഇടതുവശത്തുനിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</h2>
+          <p>Step-by-step ഉത്തരം കാണാൻ ക്ലിക്ക് ചെയ്യുക</p>
+        </div>
+      </div>
+    </div>
+    <footer>Based on Kerala SCERT Class 10 Physics - Chapter 7 | For educational purposes only</footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 1,
+        topic: "ലഘു യന്ത്രങ്ങൾ",
+        preview: "നിർവചനം",
+        question: "ലഘു യന്ത്രങ്ങൾ എന്നാൽ എന്ത്? അവയുടെ പ്രധാന ധർമ്മം എന്ത്?",
+        steps: [
+          { title: "നിർവചനം", text: "മനുഷ്യ പ്രയത്നം കുറച്ച് കാണാവുന്ന പ്രവർത്തനങ്ങൾ എളുപ്പത്തിൽ ചെയ്യാൻ സഹായിക്കുന്ന ഉപകരണങ്ങളാണ് ലഘു യന്ത്രങ്ങൾ (Simple Machines)." },
+          { title: "ധർമ്മം", text: "ബലം പ്രയോഗിക്കുമ്പോൾ അതുഭവിക്കേണ്ടിവരുന്ന ബലത്തിന്റെ മൂല്യത്തിലോ ദിശയിലോ മാറ്റം വരുത്തി പ്രവർത്തനം എളുപ്പമാക്കുന്നു." },
+          { title: "ഉത്തരം", text: "പ്രവർത്തനം എളുപ്പമാക്കുന്ന ഉപകരണങ്ങൾ. ബലത്തിന്റെ മൂല്യമോ ദിശയോ മാറ്റുന്നു." }
+        ],
+        answer: "പ്രവർത്തനം എളുപ്പമാക്കുന്ന ഉപകരണങ്ങൾ."
+      },
+      {
+        id: 2,
+        topic: "യാന്ത്രിക ലാഭം",
+        preview: "സൂത്രവാക്യം",
+        question: "യാന്ത്രിക ലാഭം എന്നാൽ എന്ത്? അതിന്റെ സൂത്രവാക്യം എഴുതുക. യൂണിറ്റ് എന്ത്?",
+        steps: [
+          { title: "നിർവചനം", text: "ഭാരവും യത്നവും തമ്മിലുള്ള അനുപാതമാണ് യാന്ത്രിക ലാഭം (Mechanical Advantage)." },
+          { title: "സൂത്രവാക്യം", text: "യാന്ത്രിക ലാഭം = ഭാരം / യത്നം<br><br>MA = Load / Effort" },
+          { title: "യൂണിറ്റ്", text: "ഒരേ തരം അളവുകളുടെ അനുപാതമായതിനാൽ യാന്ത്രിക ലാഭത്തിന് യൂണിറ്റില്ല." },
+          { title: "ഉത്തരം", text: "MA = Load / Effort. യൂണിറ്റില്ല." }
+        ],
+        answer: "MA = Load / Effort (No unit)"
+      },
+      {
+        id: 3,
+        topic: "ഉത്തോലകം",
+        preview: "തത്വം",
+        question: "ഉത്തോലക തത്വം എഴുതുക. യാന്ത്രിക ലാഭം എങ്ങനെ കണ്ടെത്താം?",
+        steps: [
+          { title: "ഉത്തോലക തത്വം", text: "യത്നം × യത്നഭുജം = ഭാരം × ഭാരഭുജം<br><br>Effort × Effort arm = Load × Load arm" },
+          { title: "യാന്ത്രിക ലാഭം", text: "യാന്ത്രിക ലാഭം = യത്നഭുജം / ഭാരഭുജം<br><br>MA = Effort arm / Load arm" },
+          { title: "ഉത്തരം", text: "E × Effort arm = L × Load arm. MA = Effort arm / Load arm." }
+        ],
+        answer: "Effort × Effort arm = Load × Load arm"
+      },
+      {
+        id: 4,
+        topic: "ഉത്തോലക തരങ്ങൾ",
+        preview: "ഒന്നാം, രണ്ടാം, മൂന്നാം വർഗ്ഗം",
+        question: "ഉത്തോലകങ്ങളെ പ്രധാനമായും മൂന്ന് വർഗ്ഗങ്ങളായി തിരിക്കാം. ഓരോ വർഗ്ഗത്തിന്റെയും സവിശേഷതകളും ഉദാഹരണങ്ങളും എഴുതുക.",
+        steps: [
+          { title: "ഒന്നാം വർഗ്ഗം", text: "ഭാരത്തിനും യത്നത്തിനും ഇടയിൽ യാദ (fulcrum) വരുന്നു.<br>ഉദാ: സിസേഴ്സ്, കത്രിക, സോ സോ, ബാലൻസ്.<br>MA ഒന്നിൽ കൂടുതലോ കുറവോ ആകാം." },
+          { title: "രണ്ടാം വർഗ്ഗം", text: "യത്നത്തിനും യാദത്തിനും ഇടയിൽ ഭാരം വരുന്നു.<br>ഉദാ: നട്ട് ക്രാക്കർ, വീൽ ബാരോ, ബോട്ടിൽ ഓപ്പണർ.<br>എപ്പോഴും MA > 1." },
+          { title: "മൂന്നാം വർഗ്ഗം", text: "ഭാരത്തിനും യാദത്തിനും ഇടയിൽ യത്നം വരുന്നു.<br>ഉദാ: ഫോഴ്സെപ്സ്, ഐസ് ടോങ്ങ്, ഫിഷിംഗ് റോഡ്.<br>എപ്പോഴും MA < 1." },
+          { title: "ഉത്തരം", text: "1st: Fulcrum in middle | 2nd: Load in middle | 3rd: Effort in middle." }
+        ],
+        answer: "1st class: fulcrum between, 2nd: load between, 3rd: effort between."
+      },
+      {
+        id: 5,
+        topic: "കപി",
+        preview: "ഉറച്ച കപി & ചലിക്കുന്ന കപി",
+        question: "ഉറച്ച കപിയും ചലിക്കുന്ന കപിയും തമ്മിലുള്ള വ്യത്യാസങ്ങൾ എഴുതുക.",
+        steps: [
+          { title: "ഉറച്ച കപി (Fixed Pulley)", text: "യാദ സ്ഥിരമാണ്. ഒന്നാം വർഗ്ഗ ഉത്തോലകത്തിന് സമാനം.<br>യത്നഭുജം = ഭാരഭുജം (കപിയുടെ ആരം)<br>യാന്ത്രിക ലാഭം = 1<br>ബലത്തിന്റെ ദിശ മാറ്റാൻ ഉപയോഗിക്കുന്നു." },
+          { title: "ചലിക്കുന്ന കപി (Movable Pulley)", text: "രണ്ടാം വർഗ്ഗ ഉത്തോലകത്തിന് സമാനം.<br>ഭാരഭുജം = കപിയുടെ ആരം<br>യത്നഭുജം = കപിയുടെ വ്യാസം<br>യാന്ത്രിക ലാഭം = 2" },
+          { title: "ഉത്തരം", text: "Fixed: MA=1 | Movable: MA=2" }
+        ],
+        answer: "Fixed pulley: MA = 1 | Movable pulley: MA = 2"
+      },
+      {
+        id: 6,
+        topic: "ചക്രവും അച്ചം",
+        preview: "യാന്ത്രിക ലാഭം",
+        question: "ചക്രവും അച്ചവും (Wheel and Axle) യന്ത്രത്തിന്റെ യാന്ത്രിക ലാഭം എങ്ങനെ കണ്ടെത്താം?",
+        steps: [
+          { title: "തത്വം", text: "വലിയ ചക്രവുമായി ബന്ധിപ്പിച്ച അച്ചിലേക്ക് ബലം എളുപ്പത്തിൽ പ്രയോഗിക്കാൻ ഉണ്ടാക്കുന്ന സംവിധാനമാണ്." },
+          { title: "യാന്ത്രിക ലാഭം", text: "യാന്ത്രിക ലാഭം = ചക്രത്തിന്റെ ആരം / അച്ചിന്റെ ആരം<br><br>MA = Radius of wheel / Radius of axle" },
+          { title: "ഉത്തരം", text: "MA = R_wheel / R_axle (എപ്പോഴും 1-നേക്കാൾ കൂടുതൽ)" }
+        ],
+        answer: "MA = Radius of wheel / Radius of axle"
+      },
+      {
+        id: 7,
+        topic: "ചരിവ് തലം",
+        preview: "യാന്ത്രിക ലാഭം",
+        question: "ചരിവ് തലത്തിന്റെ (Inclined Plane) യാന്ത്രിക ലാഭം എങ്ങനെ കണ്ടെത്താം?",
+        steps: [
+          { title: "സൂത്രവാക്യം", text: "യാന്ത്രിക ലാഭം = ചരിവ് തലത്തിന്റെ നീളം / ഉയരം<br><br>MA = Length of inclined plane / Height" },
+          { title: "വിശദീകരണം", text: "നീളം കൂടുന്തോറും യാന്ത്രിക ലാഭം കൂടുന്നു. അതിനാൽ കുറഞ്ഞ ബലം കൊണ്ട് വസ്തു ഉയർത്താൻ കഴിയും." },
+          { title: "ഉത്തരം", text: "MA = Length / Height" }
+        ],
+        answer: "MA = Length of plane / Height"
+      },
+      {
+        id: 8,
+        topic: "ആപ്പ്",
+        preview: "യാന്ത്രിക ലാഭം",
+        question: "ആപ്പിന്റെ (Screw) യാന്ത്രിക ലാഭം എങ്ങനെ കണ്ടെത്താം?",
+        steps: [
+          { title: "നിർവചനം", text: "ചരിവ് തലത്തിന്റെ യാന്ത്രിക ലാഭം പ്രയോജനപ്പെടുത്തുന്ന സംവിധാനമാണ് ആപ്പ്." },
+          { title: "യാന്ത്രിക ലാഭം", text: "യാന്ത്രിക ലാഭം = ആപ്പിന്റെ പിച്ച് / ആപ്പിന്റെ പരിധി (circumference)<br><br>MA = Pitch / Circumference of screw" },
+          { title: "ഉത്തരം", text: "MA = Pitch / Circumference" }
+        ],
+        answer: "MA = Pitch of screw / Circumference"
+      },
+      {
+        id: 9,
+        topic: "വെഡ്ജ്",
+        preview: "യാന്ത്രിക ലാഭം",
+        question: "വെഡ്ജിന്റെ (Wedge) യാന്ത്രിക ലാഭം എങ്ങനെ കണ്ടെത്താം?",
+        steps: [
+          { title: "നിർവചനം", text: "രണ്ട് ചരിവ് തലങ്ങൾ ചേർന്ന സംവിധാനമാണ് വെഡ്ജ്. കത്തി, മഴു, ഉളി തുടങ്ങിയവ വെഡ്ജിന്റെ ഉദാഹരണങ്ങളാണ്." },
+          { title: "യാന്ത്രിക ലാഭം", text: "യാന്ത്രിക ലാഭം = വെഡ്ജിന്റെ നീളം / വെഡ്ജിന്റെ കനം<br><br>MA = Length of wedge / Thickness" },
+          { title: "ഉത്തരം", text: "MA = Length / Thickness" }
+        ],
+        answer: "MA = Length of wedge / Thickness"
+      },
+      {
+        id: 10,
+        topic: "ലഘു യന്ത്രങ്ങൾ",
+        preview: "ആറ് തരം",
+        question: "ലഘു യന്ത്രങ്ങളെ പ്രധാനമായും ആറ് തരത്തിലായി തരംതിരിക്കാം. അവ ഏതെല്ലാം?",
+        steps: [
+          { title: "ആറ് തരം", text: "1. ഉത്തോലകം (Lever)<br>2. കപി (Pulley)<br>3. ചക്രവും അച്ചം (Wheel and Axle)<br>4. ചരിവ് തലം (Inclined Plane)<br>5. ആപ്പ് (Screw)<br>6. വെഡ്ജ് (Wedge)" },
+          { title: "ഉത്തരം", text: "Lever, Pulley, Wheel & Axle, Inclined Plane, Screw, Wedge." }
+        ],
+        answer: "Lever, Pulley, Wheel & Axle, Inclined Plane, Screw, Wedge."
+      },
+      {
+        id: 11,
+        topic: "ഉത്തോലകം",
+        preview: "യാന്ത്രിക ലാഭം ഒന്നായിരിക്കുന്ന അവസ്ഥ",
+        question: "ഒന്നാം വർഗ്ഗ ഉത്തോലകത്തിൽ യാന്ത്രിക ലാഭം ഒന്നായിരിക്കുന്ന അവസ്ഥ ഏത്?",
+        steps: [
+          { title: "അവസ്ഥ", text: "യത്നഭുജം = ഭാരഭുജം ആകുമ്പോൾ യാന്ത്രിക ലാഭം ഒന്നായിരിക്കും." },
+          { title: "ഉദാഹരണം", text: "സാധാരണ ബാലൻസ് (തുലാസ്) യാന്ത്രിക ലാഭം ഒന്നാണ്." },
+          { title: "ഉത്തരം", text: "യത്നഭുജം = ഭാരഭുജം" }
+        ],
+        answer: "When effort arm = load arm"
+      },
+      {
+        id: 12,
+        topic: "പ്രായോഗിക ഉപയോഗം",
+        preview: "ദിശ മാറ്റം",
+        question: "ഉറച്ച കപി യാന്ത്രിക ലാഭം ഒന്നാണെങ്കിലും എന്തിനാണ് ഉപയോഗിക്കുന്നത്?",
+        steps: [
+          { title: "കാരണം", text: "ഉറച്ച കപിയിൽ യാന്ത്രിക ലാഭം ഒന്നാണെങ്കിലും പ്രയോഗിക്കുന്ന ബലത്തിന്റെ ദിശ മാറ്റി സൗകര്യപ്രദമായി ഉപയോഗിക്കാൻ കഴിയും." },
+          { title: "ഉദാഹരണം", text: "കിണറ്റിൽ നിന്ന് വെള്ളം വലിച്ചെടുക്കുമ്പോൾ താഴേക്ക് ബലം പ്രയോഗിച്ച് ബക്കറ്റ് മുകളിലേക്ക് ഉയർത്തുന്നു." },
+          { title: "ഉത്തരം", text: "ബലത്തിന്റെ ദിശ മാറ്റാൻ." }
+        ],
+        answer: "To change the direction of applied force."
+      }
+    ];
+
+    const qList = document.getElementById('q-list');
+    const content = document.getElementById('content');
+
+    questions.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'q-item';
+      div.innerHTML = `<div class="q-topic">${q.topic}</div><div class="q-preview">${q.preview}</div>`;
+      div.onclick = () => showQuestion(q, div);
+      qList.appendChild(div);
+    });
+
+    let currentStep = 0, currentQ = null;
+
+    function showQuestion(q, element) {
+      document.querySelectorAll('.q-item').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+      currentQ = q; currentStep = 0;
+
+      content.innerHTML = `
+        <div class="question-box">
+          <div class="q-topic">${q.topic} <span class="badge">Q${q.id}</span></div>
+          <h2 style="margin:10px 0; font-size:1.12rem; line-height:1.5;">${q.question}</h2>
+        </div>
+        <div class="steps" id="steps-container"></div>
+        <button class="btn" id="next-btn" onclick="revealNext()">അടുത്ത സ്റ്റെപ്പ് കാണുക</button>
+        <div id="final-answer" style="display:none;" class="final-answer"></div>
+      `;
+      revealNext();
+    }
+
+    function revealNext() {
+      if (!currentQ) return;
+      const container = document.getElementById('steps-container');
+      const btn = document.getElementById('next-btn');
+      const finalDiv = document.getElementById('final-answer');
+
+      if (currentStep < currentQ.steps.length) {
+        const step = currentQ.steps[currentStep];
+        const stepEl = document.createElement('div');
+        stepEl.className = 'step visible';
+        stepEl.innerHTML = `<h4>Step ${currentStep + 1}: ${step.title}</h4><p>${step.text}</p>`;
+        container.appendChild(stepEl);
+        currentStep++;
+        if (currentStep >= currentQ.steps.length) btn.textContent = 'അന്തിമ ഉത്തരം കാണുക';
+      } else {
+        finalDiv.innerHTML = `<strong>അന്തിമ ഉത്തരം:</strong><br>${currentQ.answer}`;
+        finalDiv.style.display = 'block';
+        btn.style.display = 'none';
+      }
+    }
+    window.revealNext = revealNext;
+  </script>
+</body>
+</html>
